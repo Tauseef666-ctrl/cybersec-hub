@@ -1,11 +1,15 @@
 package com.cybersec.hub;
 
 import android.app.Activity;
+import android.app.AlarmManager;
 import android.app.DownloadManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -42,11 +46,14 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.BufferedReader;
+import java.util.Calendar;
+import java.util.Locale;
 
 public class MainActivity extends Activity {
     private WebView webView;
     private FrameLayout container;
     private boolean immersiveMode = true;
+    private String pendingAction = null;
     private static final int IMMERSIVE_FLAGS =
         View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
         View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION |
@@ -104,6 +111,23 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                if (pendingAction != null) {
+                    final String act = pendingAction;
+                    pendingAction = null;
+                    view.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            view.evaluateJavascript(
+                                "(function(){var a=" + jsString(act) + ";if(window._handleDeepLink)window._handleDeepLink(a)})()",
+                                null);
+                        }
+                    }, 400);
+                }
+            }
+
+            @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return super.shouldInterceptRequest(view, request);
             }
@@ -148,7 +172,19 @@ public class MainActivity extends Activity {
 
         webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
 
+        ReminderReceiver.createChannel(this);
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1001);
+            }
+        }
+
         String url = getIntent().getDataString();
+        if (url != null && url.startsWith("cybersec://")) {
+            pendingAction = parseDeepLink(url);
+            url = "file:///android_asset/index.html";
+        }
         if (url == null || url.isEmpty()) {
             url = "file:///android_asset/index.html";
         }
@@ -248,6 +284,39 @@ public class MainActivity extends Activity {
             return true;
         }
         return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String data = intent.getDataString();
+        String act = data != null ? parseDeepLink(data) : null;
+        if (act != null && webView != null) {
+            webView.evaluateJavascript(
+                "(function(){var a=" + jsString(act) + ";if(window._handleDeepLink)window._handleDeepLink(a)})()",
+                null);
+        }
+    }
+
+    private String parseDeepLink(String url) {
+        if (url.startsWith("cybersec://section/")) {
+            return "section:" + url.substring("cybersec://section/".length());
+        }
+        if (url.startsWith("cybersec://terminal")) {
+            return "terminal";
+        }
+        return null;
+    }
+
+    private static String jsString(String s) {
+        StringBuilder sb = new StringBuilder("'");
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\\' || c == '\'') sb.append('\\');
+            sb.append(c);
+        }
+        return sb.append("'").toString();
     }
 
     @Override
@@ -437,6 +506,43 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void shareText(String subject, String text) {
+            try {
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("text/plain");
+                if (subject != null) intent.putExtra(Intent.EXTRA_SUBJECT, subject);
+                intent.putExtra(Intent.EXTRA_TEXT, text);
+                startActivity(Intent.createChooser(intent, "Share via"));
+            } catch (Exception e) {
+                postToast("Share failed", Toast.LENGTH_SHORT);
+            }
+        }
+
+        @JavascriptInterface
+        public void setReminder(int hour, int minute) {
+            SharedPreferences prefs = getSharedPreferences("cybersec", MODE_PRIVATE);
+            prefs.edit().putString("reminder_time",
+                String.format(Locale.US, "%02d:%02d", hour, minute)).apply();
+            scheduleReminder(hour, minute);
+            postToast("Daily reminder set for " +
+                String.format(Locale.US, "%02d:%02d", hour, minute), Toast.LENGTH_SHORT);
+        }
+
+        @JavascriptInterface
+        public void clearReminder() {
+            getSharedPreferences("cybersec", MODE_PRIVATE)
+                .edit().remove("reminder_time").apply();
+            cancelReminder();
+            postToast("Daily reminder turned off", Toast.LENGTH_SHORT);
+        }
+
+        @JavascriptInterface
+        public String getReminderTime() {
+            return getSharedPreferences("cybersec", MODE_PRIVATE)
+                .getString("reminder_time", "");
+        }
+
+        @JavascriptInterface
         public boolean isOnline() {
             try {
                 ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -459,6 +565,44 @@ public class MainActivity extends Activity {
                 }
             }
         } catch (Exception e) {}
+    }
+
+    private void scheduleReminder(int hour, int minute) {
+        try {
+            AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            Intent intent = new Intent(this, ReminderReceiver.class);
+            intent.putExtra("title", "Daily challenge awaits!");
+            intent.putExtra("text",
+                "Keep your streak alive \u2014 one question a day builds the habit.");
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+            PendingIntent pi = PendingIntent.getBroadcast(this, 0, intent, flags);
+
+            Calendar cal = Calendar.getInstance();
+            cal.setTimeInMillis(System.currentTimeMillis());
+            cal.set(Calendar.HOUR_OF_DAY, hour);
+            cal.set(Calendar.MINUTE, minute);
+            cal.set(Calendar.SECOND, 0);
+            cal.set(Calendar.MILLISECOND, 0);
+            long trigger = cal.getTimeInMillis();
+            if (trigger <= System.currentTimeMillis()) trigger += 86400000L;
+
+            am.setRepeating(AlarmManager.RTC_WAKEUP, trigger, 86400000L, pi);
+        } catch (Exception ignored) {}
+    }
+
+    private void cancelReminder() {
+        try {
+            AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            Intent intent = new Intent(this, ReminderReceiver.class);
+            int flags = PendingIntent.FLAG_NO_CREATE;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+            PendingIntent pi = PendingIntent.getBroadcast(this, 0, intent, flags);
+            if (pi != null) {
+                am.cancel(pi);
+                pi.cancel();
+            }
+        } catch (Exception ignored) {}
     }
 
     private void postToast(final String msg, final int duration) {

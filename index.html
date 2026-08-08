@@ -491,6 +491,7 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
 .daily-strip .ds-sub{font-size:.68rem;color:var(--txt3);margin-top:2px}
 .daily-strip .ds-btn{padding:6px 12px;background:var(--grn);color:var(--bg);border:none;border-radius:6px;font-family:var(--mono);font-size:.68rem;font-weight:700;cursor:pointer}
 .daily-strip .ds-btn:disabled{background:var(--bdr);color:var(--txt3);cursor:default}
+.daily-strip .ds-btn.on{background:var(--bg);color:var(--grn);border:1px solid var(--grn)}
 
 .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:52px;border-top:1px solid var(--bdr);background:rgba(10,13,13,.95);backdrop-filter:blur(10px);z-index:50;align-items:center;justify-content:space-around;padding:0 4px;transition:left .25s cubic-bezier(.4,0,.2,1)}
 .bn-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;color:var(--txt3);font-size:.55rem;font-family:var(--mono);letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .2s ease;flex:1;position:relative;border-top:2px solid transparent}
@@ -3876,6 +3877,12 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
       <button class="ds-btn" id="dailyStripBtn">Start</button>
     </div>
 
+    <div class="daily-strip" id="reminderStrip" style="display:none">
+      <span class="ds-ico">&#128276;</span>
+      <div class="ds-mid"><div class="ds-title">Daily Reminder</div><div class="ds-sub" id="reminderSub">Get a notification to keep your streak alive.</div></div>
+      <button class="ds-btn" id="reminderBtn">Enable</button>
+    </div>
+
     <div class="prog-stats">
       <div class="prog-stat"><div class="ps-ico">&#9889;</div><div class="ps-num" id="progExNum">0/25</div><div class="ps-lbl">Exercises</div></div>
       <div class="prog-stat"><div class="ps-ico">&#127918;</div><div class="ps-num" id="progCtfNum">0/8</div><div class="ps-lbl">CTF Flags</div></div>
@@ -4386,9 +4393,7 @@ function initNav(){
     var text='CyberSec Hub Progress\n'+pct+'% completed ('+doneCount+'/'+total+' sections)\n';
     if(quizStreak>0)text+='Quiz streak: '+quizStreak+'\n';
     text+='\nLearn cybersecurity from scratch!';
-    if(window.AndroidBridge){window.AndroidBridge.shareProgress(text)}
-    else if(navigator.share){navigator.share({title:'CyberSec Hub',text:text})}
-    else{navigator.clipboard.writeText(text).then(function(){toast('Progress copied! Share it.','success','&#10003;')})}
+    doShare('CyberSec Hub Progress',text);
   };
 }
 
@@ -5090,7 +5095,7 @@ var CTF_CHALLENGES=[
 ];
 
 var TERM_CMDS={
-help:'Available commands:\n  help       - Show this help\n  clear      - Clear terminal\n  whoami     - Current user info\n  uname      - System information\n  ls         - List files\n  cat        - Read file contents\n  pwd        - Print working directory\n  echo       - Echo text\n  date       - Current date/time\n  id         - User identity\n  history    - Command history\n  tree       - Directory tree\n  score      - Quiz statistics\n  sudo       - Execute as superuser\n  man        - Manual pages\n  challenge  - CTF challenges\n  hint       - Command usage hints\n  hints      - Toggle auto-hints\n  glossary   - Search the security glossary\n  cheatsheet - Open a section quick reference\n  search     - Full-text search (use: search -r <regex>)\n  -- Network --\n  ping       - Ping a host\n  nmap       - Network mapper\n  ifconfig   - Network interface info\n  ip         - IP address info\n  ss         - Socket statistics\n  netstat    - Network connections\n  curl       - Transfer URL\n  wget       - Download file\n  ssh        - SSH connection\n  traceroute - Trace network path\n  dig        - DNS lookup\n  host       - DNS lookup\n  nslookup   - DNS lookup\n  whois      - Domain/IP information\n  -- Security Tools --\n  hydra      - Brute force login\n  john       - Password cracker\n  sqlmap     - SQL injection tool\n  gobuster   - Directory brute force\n  nikto      - Web server scanner\n  -- System --\n  ps         - Running processes\n  tcpdump    - Packet capture\n  nc         - Netcat connection\n  grep       - Search text\n  base64     - Base64 encode/decode\n  python     - Python interpreter\n  hashcat    - Hash cracker\n  exit       - Exit terminal',
+help:'Available commands:\n  help       - Show this help\n  clear      - Clear terminal\n  whoami     - Current user info\n  uname      - System information\n  ls         - List files\n  cat        - Read file contents\n  pwd        - Print working directory\n  echo       - Echo text\n  date       - Current date/time\n  id         - User identity\n  history    - Command history\n  tree       - Directory tree\n  score      - Quiz statistics\n  sudo       - Execute as superuser\n  man        - Manual pages\n  challenge  - CTF challenges\n  hint       - Command usage hints\n  hints      - Toggle auto-hints\n  glossary   - Search the security glossary\n  cheatsheet - Open a section quick reference\n  search     - Full-text search (use: search -r <regex>)\n  -- Network --\n  ping       - Ping a host\n  nmap       - Network mapper\n  ifconfig   - Network interface info\n  ip         - IP address info\n  ss         - Socket statistics\n  netstat    - Network connections\n  curl       - Transfer URL\n  wget       - Download file\n  ssh        - SSH connection\n  traceroute - Trace network path\n  dig        - DNS lookup\n  host       - DNS lookup\n  nslookup   - DNS lookup\n  whois      - Domain/IP information\n  -- Security Tools --\n  hydra      - Brute force login\n  john       - Password cracker\n  sqlmap     - SQL injection tool\n  gobuster   - Directory brute force\n  nikto      - Web server scanner\n  -- System --\n  ps         - Running processes\n  tcpdump    - Packet capture\n  nc         - Netcat connection\n  grep       - Search text\n  base64     - Base64 encode/decode\n  python     - Python interpreter\n  hashcat    - Hash cracker\n  exit       - Exit terminal\n  -- Mobile --\n  reminder   - Daily streak reminder notification\n  share      - Share progress or a section link',
 clear:null,
 whoami:'visitor@cybersec-hub',
 uname:'Linux cybersec-hub 5.15.0-kali1-amd64 x86_64 GNU/Linux',
@@ -5172,6 +5177,55 @@ score:function(){
       return '  ['+d.sec+'] '+d.title+' — '+w.before+w.match+w.after;
     });
     return 'search: '+r.results.length+' match'+(r.results.length>1?'es':'')+' for "'+q+'"\n'+lines.join('\n')+'\n\nTip: Ctrl+K for clickable results.';
+  },
+  share:function(args){
+    if(!args){
+      var dc=Object.keys(done).length;
+      var tot=SEC.length-1;
+      var pc=tot?Math.round(dc/tot*100):0;
+      var tx='CyberSec Hub Progress\n'+pc+'% completed ('+dc+'/'+tot+' sections)\n';
+      if(quizStreak>0)tx+='Quiz streak: '+quizStreak+'\n';
+      tx+='\nLearn cybersecurity from scratch!';
+      doShare('CyberSec Hub Progress',tx);
+      return 'Sharing your progress...';
+    }
+    var sid=args.toLowerCase().trim();
+    if(!document.getElementById('sec-'+sid))return 'share: no section "'+args+'"';
+    var sec=SEC.filter(function(s){return s.s===sid})[0];
+    var name=sec?sec.t.replace(/^\d+\.\s*/,''):sid;
+    doShare('CyberSec Hub — '+name,'Learn '+name+' at CyberSec Hub!\nDeep link: cybersec://section/'+sid+'\n\nLearn cybersecurity from scratch!');
+    return 'Sharing "'+sid+'" section link...';
+  },
+  reminder:function(args){
+    var a=(args||'').trim().toLowerCase();
+    if(!window.AndroidBridge)return 'reminder: this feature needs the Android app. On web you can still set a daily habit manually.';
+    if(a==='status'){
+      var t='';
+      try{t=window.AndroidBridge.getReminderTime?window.AndroidBridge.getReminderTime():''}catch(e){}
+      return t?'Daily reminder is ON at '+t+'.':'Daily reminder is OFF.';
+    }
+    if(a==='on'||a===''){
+      var cur='';try{cur=window.AndroidBridge.getReminderTime?window.AndroidBridge.getReminderTime():''}catch(e){}
+      var hh=cur?parseInt(cur.split(':')[0],10):19;
+      var mm=cur?parseInt(cur.split(':')[1],10):0;
+      try{if(window.AndroidBridge.setReminder)window.AndroidBridge.setReminder(hh,mm)}catch(e){}
+      renderReminderStrip();
+      return 'Daily reminder enabled at '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+'.';
+    }
+    if(a==='off'){
+      try{if(window.AndroidBridge.clearReminder)window.AndroidBridge.clearReminder()}catch(e){}
+      renderReminderStrip();
+      return 'Daily reminder turned off.';
+    }
+    var m=a.match(/^time\s+(\d{1,2}):(\d{2})$/);
+    if(m){
+      var h=parseInt(m[1],10),mi=parseInt(m[2],10);
+      if(h>23||mi>59)return 'reminder: invalid time "'+m[1]+':'+m[2]+'". Use HH:MM (24h).';
+      try{if(window.AndroidBridge.setReminder)window.AndroidBridge.setReminder(h,mi)}catch(e){}
+      renderReminderStrip();
+      return 'Daily reminder set for '+m[1].padStart(2,'0')+':'+m[2]+'.';
+    }
+    return 'reminder - daily streak reminder notification (Android)\n\nUsage:\n  reminder on              Enable (keeps current time, default 19:00)\n  reminder off             Disable\n  reminder time HH:MM      Set a specific time\n  reminder status          Show current state';
   },
   cat:function(args){
   if(!args)return'cat: missing file operand';
@@ -5920,6 +5974,53 @@ function renderDailyStrip(){
   }
 }
 window.initDailyChallenge=initDailyChallenge;
+
+// --- Native deep links (cybersec://section/<id>, cybersec://terminal) ---
+window._handleDeepLink=function(action){
+  if(!action)return;
+  if(action.indexOf('section:')===0){
+    var sid=action.substring(8);
+    if(document.getElementById('sec-'+sid)){nav(sid)}
+    return;
+  }
+  if(action==='terminal'){if(window._openTerminal)window._openTerminal()}
+};
+function doShare(subject,text){
+  if(window.AndroidBridge&&window.AndroidBridge.shareText){window.AndroidBridge.shareText(subject,text);return}
+  if(window.AndroidBridge){window.AndroidBridge.shareProgress(text);return}
+  if(navigator.share){navigator.share({title:subject,text:text})}
+  else{navigator.clipboard.writeText(text).then(function(){toast(subject+' copied! Share it.','success','&#10003;')})}
+}
+// --- Daily streak reminder (Android) ---
+function renderReminderStrip(){
+  var strip=document.getElementById('reminderStrip');
+  if(!strip)return;
+  if(!window.AndroidBridge){strip.style.display='none';return}
+  strip.style.display='';
+  var sub=document.getElementById('reminderSub');
+  var btn=document.getElementById('reminderBtn');
+  if(!sub||!btn)return;
+  var t='';
+  try{t=window.AndroidBridge.getReminderTime?window.AndroidBridge.getReminderTime():''}catch(e){}
+  if(t){
+    sub.innerHTML='Daily notification at '+t+' to keep your streak alive.';
+    btn.textContent='Disable';
+    btn.classList.add('on');
+    btn.onclick=function(){
+      try{if(window.AndroidBridge.clearReminder)window.AndroidBridge.clearReminder()}catch(e){}
+      renderReminderStrip();
+    };
+  }else{
+    sub.innerHTML='Get a daily notification to keep your streak alive.';
+    btn.textContent='Enable';
+    btn.classList.remove('on');
+    btn.onclick=function(){
+      try{if(window.AndroidBridge.setReminder)window.AndroidBridge.setReminder(19,0)}catch(e){}
+      renderReminderStrip();
+    };
+  }
+}
+if(window.AndroidBridge)setTimeout(renderReminderStrip,600);
 // Progress module
 var RANKS=[
   {min:0,name:'RECRUIT',icon:'&#129398;'},
