@@ -36,6 +36,10 @@
       <div class="qr-btn" onclick="document.getElementById('shortcutModal').classList.add('show')"><span class="qr-ico">&#9881;</span><span>Shortcuts</span><small>Ctrl+K search, Ctrl+1-9 nav</small></div>
     </div>
   </div>
+  <div class="qstart gradient-border" id="dailyCard">
+    <h3>&#127919; Daily Challenge</h3>
+    <div class="daily-body" id="dailyBody">Loading...</div>
+  </div>
   <div class="cgrid" id="homeCards"></div>
 </div>
 
@@ -3142,6 +3146,12 @@
       </div>
     </div>
 
+    <div class="daily-strip" id="dailyStrip">
+      <span class="ds-ico">&#127919;</span>
+      <div class="ds-mid"><div class="ds-title">Daily Challenge</div><div class="ds-sub" id="dailyStripSub">Loading...</div></div>
+      <button class="ds-btn" id="dailyStripBtn">Start</button>
+    </div>
+
     <div class="prog-stats">
       <div class="prog-stat"><div class="ps-ico">&#9889;</div><div class="ps-num" id="progExNum">0/25</div><div class="ps-lbl">Exercises</div></div>
       <div class="prog-stat"><div class="ps-ico">&#127918;</div><div class="ps-num" id="progCtfNum">0/8</div><div class="ps-lbl">CTF Flags</div></div>
@@ -3159,6 +3169,11 @@
     <div class="prog-sec">
       <div class="prog-sec-hdr"><span>MISSION LABS</span></div>
       <div id="progLabList"></div>
+    </div>
+
+    <div class="prog-sec">
+      <div class="prog-sec-hdr"><span>ACHIEVEMENTS</span><span class="prog-track-pct" id="progBadgeCount">0/13</span></div>
+      <div class="badges-grid" id="progBadgeList"></div>
     </div>
 
     <div class="prog-sec">

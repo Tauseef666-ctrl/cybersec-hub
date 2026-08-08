@@ -91,7 +91,7 @@ let quizStreak=parseInt(localStorage.getItem('cs_streak')||'0');
 let totalQuizzes=parseInt(localStorage.getItem('cs_totalq')||'0');
 let correctQuizzes=parseInt(localStorage.getItem('cs_correctq')||'0');
 
-function save(){localStorage.setItem('cs_current',cur);localStorage.setItem('cs_done',JSON.stringify(done));localStorage.setItem('cs_streak',quizStreak);localStorage.setItem('cs_totalq',totalQuizzes);localStorage.setItem('cs_correctq',correctQuizzes);if(window.AndroidBridge){try{window.AndroidBridge.saveToFile('cs_backup.json',JSON.stringify({d:done,s:quizStreak,t:cur,q:totalQuizzes,c:correctQuizzes,x:totalXp(),e:JSON.parse(localStorage.getItem('cs_ex')||'{}'),l:JSON.parse(localStorage.getItem('cs_labs')||'{}'),m:JSON.parse(localStorage.getItem('cs_mlabs')||'{}'),a:JSON.parse(localStorage.getItem('cs_xpaward')||'{}'),ts:Date.now()}))}catch(e){}}}
+function save(){localStorage.setItem('cs_current',cur);localStorage.setItem('cs_done',JSON.stringify(done));localStorage.setItem('cs_streak',quizStreak);localStorage.setItem('cs_totalq',totalQuizzes);localStorage.setItem('cs_correctq',correctQuizzes);if(!isOnline())markPendingSync();if(window.AndroidBridge){try{window.AndroidBridge.saveToFile('cs_backup.json',JSON.stringify({d:done,s:quizStreak,t:cur,q:totalQuizzes,c:correctQuizzes,x:totalXp(),e:JSON.parse(localStorage.getItem('cs_ex')||'{}'),l:JSON.parse(localStorage.getItem('cs_labs')||'{}'),m:JSON.parse(localStorage.getItem('cs_mlabs')||'{}'),a:JSON.parse(localStorage.getItem('cs_xpaward')||'{}'),ts:Date.now()}))}catch(e){}}}
 function closeMobile(){document.getElementById('sb').classList.remove('open');document.getElementById('sOv').classList.remove('show')}
 
 function tryRestoreBackup(){
@@ -151,6 +151,7 @@ function nav(sid){
     let el=document.getElementById('sec-'+sid);
     if(el){el.classList.add('vis');el.style.animation='none';void el.offsetHeight;el.style.animation='';document.getElementById('cw').scrollTop=0}
     if(sid==='home'&&window._replayCounters)setTimeout(window._replayCounters,200);
+    if(sid==='home'&&window.initDailyChallenge)setTimeout(window.initDailyChallenge,250);
     if(sid==='labs'&&window.renderLabs)window.renderLabs();
     if(sid==='progress'&&window.Progress)window.Progress.render();
     if(sid==='glossary'&&window.renderGlossary)window.renderGlossary();
@@ -229,7 +230,7 @@ function buildNav(){
           toast('Section completed!','success','&#10003;');
         }
       }
-      save();update();
+      save();update();checkBadges();
     };
     items.appendChild(it);
     ch.onclick=function(){ch.classList.toggle('exp');items.classList.toggle('show')};
@@ -237,14 +238,126 @@ function buildNav(){
   });
 }
 
+var SEARCH_DOCS=[];
+var SEARCH_MAX=20;
+function escapeRx(str){return String(str).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function buildSearchIndex(){
+  SEARCH_DOCS=[];
+  SEC.forEach(function(s){
+    if(s.s==='home')return;
+    var el=document.getElementById('sec-'+s.s);
+    if(!el)return;
+    SEARCH_DOCS.push({type:'sec',sec:s.s,cat:s.c,title:s.t,text:el.innerText||el.textContent||''});
+  });
+  GLOSSARY.forEach(function(g){
+    SEARCH_DOCS.push({type:'gloss',sec:null,cat:g[1],title:g[0],text:g[2]});
+  });
+}
+function snipWindow(text,rx){
+  var t=String(text).replace(/\s+/g,' ');
+  var m=rx.exec(t);
+  if(!m){return {before:t.slice(0,110)+(t.length>110?'…':''),match:'',after:''}}
+  var s=Math.max(0,m.index-45);
+  var e=Math.min(t.length,m.index+m[0].length+75);
+  return {
+    before:(s>0?'…':'')+t.slice(s,m.index),
+    match:m[0],
+    after:t.slice(m.index+m[0].length,e)+(e<t.length?'…':'')
+  };
+}
+function runSearch(query,isRegex){
+  var q=String(query||'').trim();
+  if(!q)return {ok:true,results:[],q:''};
+  var rx;
+  if(isRegex){
+    try{rx=new RegExp(q,'gi')}catch(e){return {ok:false,error:e.message}}
+  }else{
+    rx=new RegExp(escapeRx(q),'gi');
+  }
+  var out=[];
+  SEARCH_DOCS.forEach(function(d){
+    var tm=rx.exec(d.title);rx.lastIndex=0;
+    var cm=rx.exec(d.text);rx.lastIndex=0;
+    if(!tm&&!cm)return;
+    out.push({d:d,tm:!!tm,pos:cm?cm.index:tm.index});
+  });
+  out.sort(function(a,b){if(a.tm!==b.tm)return a.tm?-1:1;return a.pos-b.pos});
+  return {ok:true,results:out.slice(0,SEARCH_MAX),q:q,rx:rx};
+}
+function openSearchResult(sid,term,si,sr){
+  var sm=document.getElementById('sm');
+  if(sid==='glossary'){
+    window.S('glossary');
+    setTimeout(function(){
+      var g=document.getElementById('glossSearch');
+      if(g){g.value=term;renderGlossary()}
+    },400);
+  }else{
+    window.S(sid);
+    setTimeout(function(){
+      var sec=document.getElementById('sec-'+sid);
+      if(!sec)return;
+      var q=String(si.value||'').trim().toLowerCase();
+      var hit=null;
+      Array.prototype.forEach.call(sec.querySelectorAll('*'),function(el){
+        if(hit)return;
+        if(el.children.length)return;
+        if(el.textContent.toLowerCase().indexOf(q)>=0){hit=el}
+      });
+      if(hit){
+        if(hit.scrollIntoView)hit.scrollIntoView({behavior:'smooth',block:'center'});
+        hit.classList.add('hit-flash');
+        setTimeout(function(){hit.classList.remove('hit-flash')},1900);
+      }
+    },450);
+  }
+  if(sm){sm.classList.remove('show')}
+  if(si)si.value='';
+  if(sr)sr.innerHTML='';
+}
+function renderSearchResults(si,sr){
+  var r=runSearch(si.value,false);
+  if(!r.ok){sr.innerHTML='<div class="s-emp">Invalid pattern</div>';return}
+  if(!r.results.length){
+    sr.innerHTML='<div class="s-meta">No matches for "'+escapeHtml(si.value.trim())+'"</div>';
+    return;
+  }
+  var h='<div class="s-meta">'+r.results.length+' match'+(r.results.length>1?'es':'')+' across sections &amp; glossary</div>';
+  r.results.forEach(function(x){
+    var d=x.d;
+    if(d.type==='sec'){
+      var w=snipWindow(d.text,r.rx);
+      var sn=escapeHtml(w.before)+(w.match?'<mark>'+escapeHtml(w.match)+'</mark>':'')+escapeHtml(w.after);
+      h+='<div class="sri" data-ss="'+d.sec+'" data-term="">'
+        +'<div class="st">'+escapeHtml(d.cat)+' '+escapeHtml(d.title)+'<span class="s-badge">section</span></div>'
+        +(w.match?'<div class="sn">'+sn+'</div>':'')
+        +'</div>';
+    }else{
+      var w2=snipWindow(d.text,r.rx);
+      var sn2=escapeHtml(w2.before)+(w2.match?'<mark>'+escapeHtml(w2.match)+'</mark>':'')+escapeHtml(w2.after);
+      h+='<div class="sri" data-ss="glossary" data-term="'+escapeHtml(d.title)+'">'
+        +'<div class="st">'+escapeHtml(d.title)+'<span class="s-badge g">glossary</span></div>'
+        +'<div class="sn">'+sn2+'</div>'
+        +'</div>';
+    }
+  });
+  sr.innerHTML=h;
+  sr.querySelectorAll('.sri').forEach(function(it){
+    it.onclick=function(){openSearchResult(it.dataset.ss,it.dataset.term||'',si,sr)};
+  });
+}
 function initSearch(){
+  buildSearchIndex();
   var si=document.getElementById('sInput2'),sr=document.getElementById('sRes'),sm=document.getElementById('sm');
   var sInput=document.getElementById('sInput');
   document.getElementById('sTrig').onclick=function(){sm.classList.add('show');setTimeout(function(){si.focus()},100)};
-  si.oninput=function(){var q=si.value.toLowerCase().trim();if(!q){sr.innerHTML='';return}
-    var r=SEC.filter(function(s){return s.t.toLowerCase().includes(q)||s.d.toLowerCase().includes(q)||s.s.includes(q)});
-    sr.innerHTML=r.map(function(s){return '<div class="sri" data-ss="'+s.s+'"><div class="st">'+s.c+' '+s.t+'</div><div style="font-size:.7rem;color:var(--txt3)">'+s.d+'</div></div>'}).join('')||'<div style="padding:12px;color:var(--txt3);text-align:center;font-size:.8rem">No results</div>';
-    sr.querySelectorAll('.sri').forEach(function(r){r.onclick=function(){window.S(r.dataset.ss);sm.classList.remove('show');si.value='';sr.innerHTML=''}})};
+  si.oninput=function(){renderSearchResults(si,sr)};
+  si.onkeydown=function(e){
+    if(e.key==='Enter'){
+      var first=sr.querySelector('.sri');
+      if(first)openSearchResult(first.dataset.ss,first.dataset.term||'',si,sr);
+    }
+  };
   sInput.oninput=function(){var q=this.value.toLowerCase().trim();
     document.querySelectorAll('.n-ch').forEach(function(ch){ch.classList.add('exp')});
     document.querySelectorAll('.n-items').forEach(function(i){i.classList.add('show')});
@@ -308,7 +421,7 @@ function initQuizzes(){
           o.style.animation='wrongShake .4s ease';
           if(window.AndroidBridge)window.AndroidBridge.vibrateDevice(200);
         }
-        updateStreakUI();save();
+        updateStreakUI();save();checkBadges();
         if(explain)explain.classList.add('show');
       };
     });
@@ -382,6 +495,7 @@ function initExercises(){
         status.className='ex-status show ok';
         if(window._spawnConfetti){var r=block.getBoundingClientRect();window._spawnConfetti(r.left+r.width/2,r.top)}
         toast('Lab complete! +'+XP_EXERCISE+' XP','success','&#10003;');
+        checkBadges();
       }else{
         var hint=block.getAttribute('data-hint')||'';
         status.textContent='Not quite. Hint: '+hint;
@@ -468,6 +582,7 @@ var LAB_BONUS_XP=40;
 var XP_SECTION=10;
 var XP_EXERCISE=25;
 var XP_CHALLENGE=50;
+var XP_DAILY=25;
 
 function totalXp(){return parseInt(localStorage.getItem('cs_xp')||'0')}
 function updateXpBadge(){
@@ -510,10 +625,34 @@ var MISSION_LABS=[
        hint:'Each group of 8 bits is one ASCII character. 01101000 = "h".'},
       {mode:'cmd',task:'<strong>Layer 4</strong> — A password hash was captured. Crack it with John the Ripper using the rockyou wordlist:',
        cmd:'john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt',
-       out:'Loaded 1 password hash (raw-md5 [MD5 128/128])\npress \'q\' or Ctrl-C to abort\nf@ll3n          (admin)',
+       out:'Loaded 1 password hash (raw-md5 [MD5 128/128])\npress \'q\' or Ctrl-C to abort\nf@ll3n          (hacker)',
        hint:'John the Ripper cracks offline hashes. --wordlist gives it a dictionary.'},
       {mode:'ans',strict:true,task:'<strong>Final layer</strong> — Attacker: <code>hacker</code>, password: <code>f@ll3n</code>, domain: <code>hacker.org</code>. Submit the lab flag:',
        q:'Enter the lab flag:',ans:'CTF{lay3r_by_lay3r}',
+       hint:'Flags follow the pattern CTF{...} — case matters.'}
+    ]
+  },
+  {
+    id:'osint',icon:'&#128269;',title:'OSINT Lab',diff:'beginner',
+    tag:'Passive information gathering',
+    story:'Before any pentest, you gather freely available public information. For a client engagement on acme-corp.com, collect what\'s exposed without touching their servers.',
+    steps:[
+      {mode:'ans',task:'<strong>Step 1</strong> — Which DNS record type maps a domain name to an IPv4 address?',
+       q:'Which DNS record maps a domain to an IPv4 address?',ans:'a',vars:['a record','address record','address'],
+       hint:'Short for "address" record.'},
+      {mode:'cmd',task:'<strong>Step 2</strong> — Query the DNS records for acme-corp.com:',
+       cmd:'dig acme-corp.com ANY',
+       out:';; ANSWER SECTION:\nacme-corp.com.   3600  IN  A    192.0.2.44\nacme-corp.com.   3600  IN  MX   10 mail.acme-corp.com.',
+       hint:'dig performs DNS lookups.'},
+      {mode:'ans',task:'<strong>Step 3</strong> — The MX record reveals a mail server. Which public archive lets you see snapshots of old website versions?',
+       q:'Which public archive stores old website versions?',ans:'wayback machine',vars:['web archive','archive.org','internet archive','wayback'],
+       hint:'Run by the Internet Archive — think of a "time machine" for the web.'},
+      {mode:'cmd',task:'<strong>Step 4</strong> — The main site is offline. Recover the A record from the DNS cache of a public resolver:',
+       cmd:'nslookup acme-corp.com 8.8.8.8',
+       out:'Server:  8.8.8.8\nName:    acme-corp.com\nAddress: 192.0.2.44',
+       hint:'nslookup queries DNS — you can target a specific resolver like 8.8.8.8.'},
+      {mode:'ans',strict:true,task:'<strong>Step 5</strong> — Recon dossier complete. Submit the lab flag:',
+       q:'Enter the lab flag:',ans:'CTF{0sint_pwn}',
        hint:'Flags follow the pattern CTF{...} — case matters.'}
     ]
   },
@@ -586,30 +725,6 @@ var MISSION_LABS=[
        hint:'CVE databases list these by ID.'},
       {mode:'ans',strict:true,task:'<strong>Step 5</strong> — Profile complete. Submit the lab flag:',
        q:'Enter the lab flag:',ans:'CTF{n3tw0rk_f00tpr1nt}',
-       hint:'Flags follow the pattern CTF{...} — case matters.'}
-    ]
-  },
-  {
-    id:'osint',icon:'&#128269;',title:'OSINT Lab',diff:'beginner',
-    tag:'Passive information gathering',
-    story:'Before any pentest, you gather freely available public information. For a client engagement on acme-corp.com, collect what\'s exposed without touching their servers.',
-    steps:[
-      {mode:'ans',task:'<strong>Step 1</strong> — Which DNS record type maps a domain name to an IPv4 address?',
-       q:'Which DNS record maps a domain to an IPv4 address?',ans:'a',vars:['a record','address record','address'],
-       hint:'Short for "address" record.'},
-      {mode:'cmd',task:'<strong>Step 2</strong> — Query the DNS records for acme-corp.com:',
-       cmd:'dig acme-corp.com ANY',
-       out:';; ANSWER SECTION:\nacme-corp.com.   3600  IN  A    192.0.2.44\nacme-corp.com.   3600  IN  MX   10 mail.acme-corp.com.',
-       hint:'dig performs DNS lookups.'},
-      {mode:'ans',task:'<strong>Step 3</strong> — The MX record reveals a mail server. Which public archive lets you see snapshots of old website versions?',
-       q:'Which public archive stores old website versions?',ans:'wayback machine',vars:['web archive','archive.org','internet archive','wayback'],
-       hint:'Run by the Internet Archive — think of a "time machine" for the web.'},
-      {mode:'cmd',task:'<strong>Step 4</strong> — The main site is offline. Recover the A record from the DNS cache of a public resolver:',
-       cmd:'nslookup acme-corp.com 8.8.8.8',
-       out:'Server:  8.8.8.8\nName:    acme-corp.com\nAddress: 192.0.2.44',
-       hint:'nslookup queries DNS — you can target a specific resolver like 8.8.8.8.'},
-      {mode:'ans',strict:true,task:'<strong>Step 5</strong> — Recon dossier complete. Submit the lab flag:',
-       q:'Enter the lab flag:',ans:'CTF{0sint_pwn}',
        hint:'Flags follow the pattern CTF{...} — case matters.'}
     ]
   },
@@ -837,6 +952,7 @@ function completeLabStep(lab,idx){
     toast('Step '+(count+1)+' complete! +'+LAB_STEP_XP+' XP','success','&#10003;');
   }
   renderLabDetail(lab);
+  checkBadges();
 }
 
 function initHomeCards(){
@@ -893,10 +1009,10 @@ var CTF_CHALLENGES=[
   {id:'b64_easy',title:'Base64 Beginner',diff:'easy',
    goal:'Decode the Base64 string to reveal the flag. Flags look like CTF{...}.',
    hint:'The "==" at the end means Base64. Decode it with: echo "<data>" | base64 -d',
-   data:'Q1RGe2I2NF8zZHQzaW9uXzFzXzR3MzNzb21lfQ==',answer:'CTF{b64_3dt30n_1s_4w3s0me}',
+   data:'Q1RGe2I2NF8zZHQzMG5fMXNfNHczczBtZX0=',answer:'CTF{b64_3dt30n_1s_4w3s0me}',
    steps:[
      'Look at the DATA — it ends with "==". That is the signature of Base64 encoding.',
-     'Run this in the terminal:\n  echo "Q1RGe2I2NF8zZHQzaW9uXzFzXzR3MzNzb21lfQ==" | base64 -d',
+     'Run this in the terminal:\n  echo "Q1RGe2I2NF8zZHQzMG5fMXNfNHczczBtZX0=" | base64 -d',
      'The output is the flag. Submit it exactly as printed (case matters).'
    ]},
   {id:'hex_decode',title:'Hex Decoder',diff:'easy',
@@ -920,20 +1036,20 @@ var CTF_CHALLENGES=[
   {id:'binary_decode',title:'Binary to ASCII',diff:'easy',
    goal:'Convert the binary message to ASCII to reveal the flag.',
    hint:'Each 8-bit group is one letter. Use python3 to convert.',
-   data:'01000011 01010100 01000110 01111011 01100010 00110001 01101110 00110100 01110010 01111001 01011111 01101001 01110011 01011111 01101101 00110011 01110100 01100001 00110111 00111000 01111001 01111101',
+   data:'01000011 01010100 01000110 01111011 01100010 00110001 01101110 00110100 01110010 01111001 01011111 00110001 01110011 01011111 01101101 00110011 01110100 01100001 00110111 00111000 01111001 01111101',
    answer:'CTF{b1n4ry_1s_m3ta78y}',
    steps:[
      'The DATA is binary — each group of 8 bits (like 01000011) spells one character.',
-     'Run this in the terminal to decode it:\n  python3 -c "print(\'\'.join(chr(int(b,2))for b in \'01000011 01010100 01000110 01111011 01100010 00110001 01101110 00110100 01110010 01111001 01011111 01101001 01110011 01011111 01101101 00110011 01110100 01100001 00110111 00111000 01111001 01111101\'.split()))"',
+     'Run this in the terminal to decode it:\n  python3 -c "print(\'\'.join(chr(int(b,2))for b in \'01000011 01010100 01000110 01111011 01100010 00110001 01101110 00110100 01110010 01111001 01011111 00110001 01110011 01011111 01101101 00110011 01110100 01100001 00110111 00111000 01111001 01111101\'.split()))"',
      'The output is the flag. Submit it exactly as printed.'
    ]},
   {id:'caesar_shift',title:'Caesar Cipher',diff:'easy',
    goal:'Decrypt the Caesar cipher (shift 7) to reveal the flag.',
-   hint:'Shift each letter back by 7: echo "<data>" | tr \'A-Za-z\' \'H-ZA-Gh-za-g\'',
-   data:'JAM{jhzhy_pz_avv_lzfd_mvy_aol_lythzu}',answer:'CTF{caesar_is_too_easy_for_the_romans}',
+   hint:'Shift each letter back by 7: echo "<data>" | tr \'A-Za-z\' \'T-ZA-St-za-s\'',
+   data:'JAM{jhlzhy_pz_avv_lhzf_mvy_aol_yvthuz}',answer:'CTF{caesar_is_too_easy_for_the_romans}',
    steps:[
      'This is a Caesar cipher — every letter was shifted 7 places forward.',
-     'Run this in the terminal to shift it back:\n  echo "JAM{jhzhy_pz_avv_lzfd_mvy_aol_lythzu}" | tr \'A-Za-z\' \'H-ZA-Gh-za-g\'',
+     'Run this in the terminal to shift it back:\n  echo "JAM{jhlzhy_pz_avv_lhzf_mvy_aol_yvthuz}" | tr \'A-Za-z\' \'T-ZA-St-za-s\'',
      'The output is the flag. Submit it exactly as printed.'
    ]},
   {id:'hash_md5_1',title:'MD5 Hash Crack',diff:'medium',
@@ -957,16 +1073,16 @@ var CTF_CHALLENGES=[
   {id:'rev_text',title:'Reverse Text',diff:'easy',
    goal:'The flag is hidden in a reversed string. Reverse it back to read it.',
    hint:'Run: echo "<data>" | rev',
-   data:'}emosewa_si_3md0m_r0F{ FTC',answer:'CTF{F0r_m0d3_is_awesome}',
+   data:'}emosewa_si_3d0m_r0F{FTC',answer:'CTF{F0r_m0d3_is_awesome}',
    steps:[
      'The DATA is written BACKWARDS — read it from right to left and you will see it.',
-     'Run this in the terminal to flip it around:\n  echo "}emosewa_si_3md0m_r0F{ FTC" | rev',
+     'Run this in the terminal to flip it around:\n  echo "}emosewa_si_3d0m_r0F{FTC" | rev',
      'The output is the flag. Submit it exactly as printed.'
    ]}
 ];
 
 var TERM_CMDS={
-help:'Available commands:\n  help       - Show this help\n  clear      - Clear terminal\n  whoami     - Current user info\n  uname      - System information\n  ls         - List files\n  cat        - Read file contents\n  pwd        - Print working directory\n  echo       - Echo text\n  date       - Current date/time\n  id         - User identity\n  history    - Command history\n  tree       - Directory tree\n  score      - Quiz statistics\n  sudo       - Execute as superuser\n  man        - Manual pages\n  challenge  - CTF challenges\n  hint       - Command usage hints\n  hints      - Toggle auto-hints\n  glossary   - Search the security glossary\n  cheatsheet - Open a section quick reference\n  -- Network --\n  ping       - Ping a host\n  nmap       - Network mapper\n  ifconfig   - Network interface info\n  ip         - IP address info\n  ss         - Socket statistics\n  netstat    - Network connections\n  curl       - Transfer URL\n  wget       - Download file\n  ssh        - SSH connection\n  traceroute - Trace network path\n  dig        - DNS lookup\n  host       - DNS lookup\n  nslookup   - DNS lookup\n  whois      - Domain/IP information\n  -- Security Tools --\n  hydra      - Brute force login\n  john       - Password cracker\n  sqlmap     - SQL injection tool\n  gobuster   - Directory brute force\n  nikto      - Web server scanner\n  -- System --\n  ps         - Running processes\n  tcpdump    - Packet capture\n  nc         - Netcat connection\n  grep       - Search text\n  base64     - Base64 encode/decode\n  python     - Python interpreter\n  hashcat    - Hash cracker\n  exit       - Exit terminal',
+help:'Available commands:\n  help       - Show this help\n  clear      - Clear terminal\n  whoami     - Current user info\n  uname      - System information\n  ls         - List files\n  cat        - Read file contents\n  pwd        - Print working directory\n  echo       - Echo text\n  date       - Current date/time\n  id         - User identity\n  history    - Command history\n  tree       - Directory tree\n  score      - Quiz statistics\n  sudo       - Execute as superuser\n  man        - Manual pages\n  challenge  - CTF challenges\n  hint       - Command usage hints\n  hints      - Toggle auto-hints\n  glossary   - Search the security glossary\n  cheatsheet - Open a section quick reference\n  search     - Full-text search (use: search -r <regex>)\n  -- Network --\n  ping       - Ping a host\n  nmap       - Network mapper\n  ifconfig   - Network interface info\n  ip         - IP address info\n  ss         - Socket statistics\n  netstat    - Network connections\n  curl       - Transfer URL\n  wget       - Download file\n  ssh        - SSH connection\n  traceroute - Trace network path\n  dig        - DNS lookup\n  host       - DNS lookup\n  nslookup   - DNS lookup\n  whois      - Domain/IP information\n  -- Security Tools --\n  hydra      - Brute force login\n  john       - Password cracker\n  sqlmap     - SQL injection tool\n  gobuster   - Directory brute force\n  nikto      - Web server scanner\n  -- System --\n  ps         - Running processes\n  tcpdump    - Packet capture\n  nc         - Netcat connection\n  grep       - Search text\n  base64     - Base64 encode/decode\n  python     - Python interpreter\n  hashcat    - Hash cracker\n  exit       - Exit terminal',
 clear:null,
 whoami:'visitor@cybersec-hub',
 uname:'Linux cybersec-hub 5.15.0-kali1-amd64 x86_64 GNU/Linux',
@@ -1032,6 +1148,22 @@ score:function(){
       if(cs){cs.scrollIntoView({behavior:'smooth',block:'start'});cs.classList.add('cs-flash');setTimeout(function(){cs.classList.remove('cs-flash')},1600)}
     },350);
     return 'Opening quick reference for "'+sid+'"...';
+  },
+  search:function(args){
+    if(!args)return 'search - full-text search across all sections & glossary\n\nUsage:\n  search <query>          Plain text search\n  search -r <regex>       Regular expression search\n\nExamples:\n  search sql injection\n  search -r CTF\\{[^}]+\\}\n\nTip: Press Ctrl+K for interactive, highlighted results.';
+    var isRegex=false,q=args;
+    if(args.indexOf('-r ')===0||args==='-r'){isRegex=true;q=args.slice(2).trim()}
+    if(!q)return 'search: missing query. Usage: search <query>  |  search -r <regex>';
+    var r=runSearch(q,isRegex);
+    if(!r.ok)return 'search: invalid regex — '+r.error;
+    if(!r.results.length)return 'search: no matches for "'+q+'"';
+    var lines=r.results.map(function(x){
+      var d=x.d;
+      var w=snipWindow(d.text,r.rx);
+      if(d.type==='gloss')return '  [glossary] '+d.title+' — '+w.before+w.match+w.after;
+      return '  ['+d.sec+'] '+d.title+' — '+w.before+w.match+w.after;
+    });
+    return 'search: '+r.results.length+' match'+(r.results.length>1?'es':'')+' for "'+q+'"\n'+lines.join('\n')+'\n\nTip: Ctrl+K for clickable results.';
   },
   cat:function(args){
   if(!args)return'cat: missing file operand';
@@ -1231,6 +1363,7 @@ challenge:function(args){
     }
     done[c.id]=true;localStorage.setItem('cs_labs',JSON.stringify(done));
     addXp(XP_CHALLENGE);
+    checkBadges();
     if(window._spawnConfetti){var cw=document.getElementById('cw');if(cw)window._spawnConfetti(cw.scrollLeft+cw.clientWidth/2,cw.scrollTop+cw.clientHeight/2)}
     var n=Object.keys(done).length;
     return '✓ CORRECT! "'+c.title+'" solved! +'+XP_CHALLENGE+' XP\n\nTotal XP: '+totalXp()+'\nProgress: '+n+'/'+CTF_CHALLENGES.length+' solved.\nRun "challenge" to see the next one.';
@@ -1312,7 +1445,8 @@ var CMD_HINTS={
   traceroute:'traceroute [-n] <host>  — e.g. traceroute -n google.com',
   dig:'dig [@server] <name> [type]  — e.g. dig target.com A',
   tcpdump:'tcpdump [-i interface]  — e.g. tcpdump -i eth0',
-  wget:'wget <url>  — e.g. wget http://target.com/file'
+  wget:'wget <url>  — e.g. wget http://target.com/file',
+  search:'search <query>  — plain text  |  search -r <regex>  — e.g. search -r CTF\\{[^}]+\\}'
 };
 
 var hintsEnabled=true;
@@ -1539,7 +1673,6 @@ document.addEventListener('keydown',function(e){
     var sm=document.getElementById('sm');if(sm.classList.contains('show')){sm.classList.remove('show');return}
     var sc=document.getElementById('shortcutModal');if(sc.classList.contains('show')){sc.classList.remove('show');return}
     var panel=document.getElementById('termPanel');if(panel.classList.contains('show')){if(window._closeTerminal)window._closeTerminal();return}
-    var vid=document.getElementById('vidPanel');if(vid.classList.contains('show')){vid.classList.remove('show');vid.classList.add('hide-anim');document.getElementById('vidFrame').src='';document.getElementById('vidList').style.display='';document.getElementById('vidPlayer').style.display='';vid.style.height='';vid.style.minHeight='';vid.style.overflow='';return}
     closeMobile();
   }
   if((e.ctrlKey||e.metaKey)&&e.key==='`'){
@@ -1627,6 +1760,158 @@ function initGlossary(){
 window.renderGlossary=renderGlossary;
 buildNav();initSearch();initNav();initCollapsibles();initCopyButtons();initQuizzes();initTerminal();initHomeCards();initExercises();initBoot();initBottomNav();initReadingTime();initGlossary();initSync();
 migrateLegacyXp();updateXpBadge();
+// Achievements (badges + daily challenge)
+var BADGES=[
+  {id:'first_blood',name:'First Blood',icon:'&#127942;',desc:'Answer your first quiz question',test:function(){return totalQuizzes>=1}},
+  {id:'quiz_rookie',name:'Quiz Rookie',icon:'&#129513;',desc:'Complete 10 quiz questions',test:function(){return totalQuizzes>=10}},
+  {id:'quiz_ace',name:'Quiz Ace',icon:'&#127968;',desc:'Reach 90% quiz accuracy on 10+ questions',test:function(){return totalQuizzes>=10&&(correctQuizzes/totalQuizzes)>=0.9}},
+  {id:'streak_master',name:'Streak Master',icon:'&#128293;',desc:'Hit a 5-answer quiz streak',test:function(){return quizStreak>=5}},
+  {id:'exercise_beginner',name:'Hands-On',icon:'&#128295;',desc:'Complete your first exercise',test:function(){return Object.keys(getExercises()).length>=1}},
+  {id:'exercise_expert',name:'Exercise Expert',icon:'&#127891;',desc:'Complete 15 exercises',test:function(){return Object.keys(getExercises()).length>=15}},
+  {id:'flag_hunter',name:'Flag Hunter',icon:'&#127919;',desc:'Capture your first CTF flag',test:function(){var f=getFlags();return CTF_CHALLENGES.some(function(c){return f[c.id]})}},
+  {id:'flag_master',name:'Flag Master',icon:'&#127985;',desc:'Capture all '+CTF_CHALLENGES.length+' CTF flags',test:function(){var f=getFlags();return CTF_CHALLENGES.every(function(c){return f[c.id]})}},
+  {id:'lab_completer',name:'Lab Completer',icon:'&#128737;',desc:'Complete all '+MISSION_LABS.length+' mission labs',test:function(){return MISSION_LABS.every(function(l){var st=getLabState();return (st[l.id]||0)>=l.steps.length})}},
+  {id:'lab_starter',name:'Lab Rat',icon:'&#129472;',desc:'Finish your first lab step',test:function(){var st=getLabState();return Object.keys(st).some(function(k){return st[k]>0})}},
+  {id:'explorer',name:'Explorer',icon:'&#128270;',desc:'Complete 5 modules',test:function(){return Object.keys(done||{}).length>=5}},
+  {id:'scholar',name:'Scholar',icon:'&#128218;',desc:'Complete all 25 modules',test:function(){return Object.keys(done||{}).length>=25}},
+  {id:'daily_streak',name:'Daily Grind',icon:'&#128197;',desc:'Earn daily-challenge XP 3 days in a row',test:function(){return getDailyStreak()>=3}}
+];
+function getBadgeIds(){try{return JSON.parse(localStorage.getItem('cs_badges')||'[]')}catch(e){return[]}}
+function saveBadgeIds(ids){localStorage.setItem('cs_badges',JSON.stringify(ids))}
+function getExercises(){try{return JSON.parse(localStorage.getItem('cs_ex')||'{}')}catch(e){return{}}}
+function getFlags(){try{return JSON.parse(localStorage.getItem('cs_labs')||'{}')}catch(e){return{}}}
+function checkBadges(){
+  var got=getBadgeIds();
+  var unlocked=[]
+  BADGES.forEach(function(b){
+    if(got.indexOf(b.id)===-1&&b.test()){got.push(b.id);unlocked.push(b)}
+  });
+  if(unlocked.length){
+    saveBadgeIds(got);
+    unlocked.forEach(function(b){toast('Badge unlocked: '+b.name,'success',b.icon)});
+    renderBadges();
+  }
+  return unlocked.length;
+}
+function renderBadges(){
+  var grid=document.getElementById('progBadgeList');
+  var cnt=document.getElementById('progBadgeCount');
+  if(!grid)return;
+  var got=getBadgeIds();
+  if(cnt)cnt.textContent=got.length+'/'+BADGES.length;
+  grid.innerHTML=BADGES.map(function(b){
+    var on=got.indexOf(b.id)!==-1;
+    return '<div class="badge'+(on?' on':'')+'"><div class="badge-ico">'+b.icon+'</div><div class="badge-name">'+b.name+'</div><div class="badge-desc">'+(on?b.desc:'Locked — '+b.desc)+'</div></div>';
+  }).join('');
+}
+function dayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function daySeed(key){var s=0;for(var i=0;i<key.length;i++)s=(s*31+key.charCodeAt(i))>>>0;return s}
+function seededShuffle(arr,seed){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j=((seed+i*2654435761)>>>0)%(i+1);
+    var t=a[i];a[i]=a[j];a[j]=t;
+  }
+  return a;
+}
+function getDaily(){try{return JSON.parse(localStorage.getItem('cs_daily')||'null')}catch(e){return null}}
+function getDailyStreak(){
+  var hist=[];try{hist=JSON.parse(localStorage.getItem('cs_dailystreak')||'[]')}catch(e){}
+  if(!Array.isArray(hist))hist=[];
+  if(hist.indexOf(dayKey())===-1)return 0;
+  var streak=0;var d=new Date();
+  for(var i=0;i<366;i++){
+    var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(hist.indexOf(k)===-1)break;
+    streak++;d.setDate(d.getDate()-1);
+  }
+  return streak;
+}
+function recordDailyStreak(){
+  var hist=[];try{hist=JSON.parse(localStorage.getItem('cs_dailystreak')||'[]')}catch(e){}
+  if(!Array.isArray(hist))hist=[];
+  var today=dayKey();
+  if(hist.indexOf(today)===-1){hist.push(today);localStorage.setItem('cs_dailystreak',JSON.stringify(hist))}
+  checkBadges();
+}
+function initDailyChallenge(){
+  var card=document.getElementById('dailyCard');
+  var body=document.getElementById('dailyBody');
+  if(!card||!body)return;
+  var today=dayKey();
+  var st=getDaily();
+  if(st&&st.date===today&&st.done){
+    body.innerHTML='<div class="d-done'+(st.xp?'':' miss')+'">'+(st.xp?'&#11088; Today\'s challenge complete! +'+XP_DAILY+' XP earned.':'&#128078; You answered today\'s challenge &mdash; come back tomorrow for a new one.')+'</div>';
+    renderDailyStrip();
+    return;
+  }
+  var quizzes=document.querySelectorAll('.quiz');
+  if(!quizzes.length){card.style.display='none';return}
+  var seed=daySeed(today);
+  var quiz=quizzes[seed%quizzes.length];
+  var qEl=quiz.querySelector('p');
+  var question=qEl?qEl.textContent.trim():'';
+  var opts=[];
+  quiz.querySelectorAll('.q-opt').forEach(function(o){opts.push({t:o.textContent.trim(),correct:o.getAttribute('data-correct')==='true'})});
+  var exEl=quiz.querySelector('.q-explain');
+  var explanation=exEl?exEl.textContent.trim():'';
+  var shuffled=seededShuffle(opts,seed);
+  body.innerHTML='<div class="d-meta">Daily challenge &middot; +'+XP_DAILY+' XP &middot; one try</div><div class="d-q">'+escapeHtml(question)+'</div><div class="d-opts"></div>'+(explanation?'<div class="d-explain" id="dailyExpl">'+escapeHtml(explanation)+'</div>':'');
+  var optsEl=body.querySelector('.d-opts');
+  var chosen=null;
+  var correctEl=null;
+  shuffled.forEach(function(o,i){
+    var el=document.createElement('button');
+    el.className='d-opt';
+    el.textContent=o.t;
+    if(o.correct)correctEl=el;
+    el.addEventListener('click',function(){
+      if(chosen)return;
+      chosen=o;
+      optsEl.querySelectorAll('.d-opt').forEach(function(x){x.disabled=true});
+      var st=getDaily();
+      if(st&&st.date===today)st={date:today,done:true,xp:st.xp||false};else st={date:today,done:true,xp:false};
+      if(o.correct){
+        el.classList.add('correct');
+        if(!st.xp){
+          st.xp=true;
+          addXp(XP_DAILY);
+          recordDailyStreak();
+          toast('Daily challenge complete! +'+XP_DAILY+' XP','success','&#11088;');
+          if(window._spawnConfetti){var r=card.getBoundingClientRect();window._spawnConfetti(r.left+r.width/2,r.top)}
+        }
+      }else{
+        el.classList.add('wrong');
+        if(correctEl)correctEl.classList.add('correct');
+        toast('Not quite &mdash; the correct answer is highlighted.','info','&#128269;');
+      }
+      localStorage.setItem('cs_daily',JSON.stringify(st));
+      var ex=document.getElementById('dailyExpl');
+      if(ex)ex.classList.add('show');
+      renderDailyStrip();
+    });
+    optsEl.appendChild(el);
+  });
+}
+function renderDailyStrip(){
+  var strip=document.getElementById('dailyStrip');
+  if(!strip)return;
+  var st=getDaily();
+  var today=dayKey();
+  var fresh=st&&st.date===today;
+  var sub=document.getElementById('dailyStripSub');
+  var btn=document.getElementById('dailyStripBtn');
+  if(!sub||!btn)return;
+  if(fresh&&st.done){
+    sub.innerHTML=st.xp?'Completed &mdash; +'+XP_DAILY+' XP earned today.':'Answered &mdash; come back tomorrow for a new one.';
+    btn.textContent='Done';btn.disabled=true;
+  }else{
+    sub.innerHTML='Answer today\'s question for +'+XP_DAILY+' XP. New challenge every day.';
+    btn.textContent='Go';btn.disabled=false;
+    btn.onclick=function(){window.S('home');setTimeout(function(){var d=document.getElementById('dailyCard');if(d)d.scrollIntoView({behavior:'smooth',block:'center'})},400)};
+  }
+}
+window.initDailyChallenge=initDailyChallenge;
 // Progress module
 var RANKS=[
   {min:0,name:'RECRUIT',icon:'&#129398;'},
@@ -1655,6 +1940,8 @@ window.Progress={
     document.getElementById('progPctNum').textContent=pct+'%';
     document.getElementById('progDoneNum').textContent=doneCount;
     document.getElementById('progTotalNum').textContent=total;
+    renderBadges();
+    renderDailyStrip();
     var xp=totalXp();
     var cur=RANKS[0],next=null;
     for(var i=0;i<RANKS.length;i++){if(xp>=RANKS[i].min){cur=RANKS[i];next=RANKS[i+1]||null}}
@@ -1729,19 +2016,66 @@ window.Progress={
 initAnimations();
 updateStreakUI();
 nav(cur);update();
+checkBadges();initDailyChallenge();renderDailyStrip();
 
-// Online status indicator
-(function(){
+// Offline & PWA sync (indicator badge, queued progress, background sync)
+function isOnline(){
+  try{if(window.AndroidBridge&&window.AndroidBridge.isOnline)return !!window.AndroidBridge.isOnline()}catch(e){}
+  return navigator.onLine!==false;
+}
+var _offlineBaseTitle=document.title;
+function setOnlineState(v){
   var dot=document.getElementById('onlineDot');
-  if(!dot)return;
-  function setOn(v){dot.className=v?'online-dot on':'online-dot'}
-  function update(){
-    try{if(window.AndroidBridge&&window.AndroidBridge.isOnline){setOn(window.AndroidBridge.isOnline());return}}catch(e){}
-    setOn(navigator.onLine);
+  if(dot)dot.className=v?'online-dot on':'online-dot';
+  var b=document.getElementById('offlineBanner');
+  if(b)b.classList.toggle('show',!v);
+  var q=document.getElementById('offQueue');
+  if(q)q.textContent=!v?String(parseInt(localStorage.getItem('cs_pendingn')||'0'))+' change(s) queued':'';
+  document.title=(v?'':'[Offline] ')+_offlineBaseTitle;
+}
+function registerBackgroundSync(){
+  try{
+    if(!navigator.serviceWorker||!navigator.serviceWorker.ready)return;
+    navigator.serviceWorker.ready.then(function(reg){
+      if(reg.sync&&reg.sync.register)reg.sync.register('cybersec-sync').catch(function(){});
+    }).catch(function(){});
+  }catch(e){}
+}
+function markPendingSync(){
+  try{
+    var n=parseInt(localStorage.getItem('cs_pendingn')||'0')+1;
+    localStorage.setItem('cs_pendingn',String(n));
+    localStorage.setItem('cs_pending',JSON.stringify({ts:Date.now(),d:JSON.parse(localStorage.getItem('cs_done')||'{}'),e:JSON.parse(localStorage.getItem('cs_ex')||'{}'),l:JSON.parse(localStorage.getItem('cs_labs')||'{}'),x:totalXp()}));
+    setOnlineState(false);
+    registerBackgroundSync();
+  }catch(e){}
+}
+function flushPendingSync(){
+  var n=parseInt(localStorage.getItem('cs_pendingn')||'0');
+  if(n<=0){setOnlineState(true);return false}
+  try{
+    var snap=JSON.parse(localStorage.getItem('cs_pending')||'{}');
+    if(window.AndroidBridge&&window.AndroidBridge.saveToFile){
+      window.AndroidBridge.saveToFile('cs_backup.json',JSON.stringify({d:snap.d||JSON.parse(localStorage.getItem('cs_done')||'{}'),s:quizStreak,t:cur,q:totalQuizzes,c:correctQuizzes,x:snap.x||totalXp(),e:snap.e||JSON.parse(localStorage.getItem('cs_ex')||'{}'),l:snap.l||JSON.parse(localStorage.getItem('cs_labs')||'{}'),m:JSON.parse(localStorage.getItem('cs_mlabs')||'{}'),a:JSON.parse(localStorage.getItem('cs_xpaward')||'{}'),ts:Date.now()}));
+    }
+    localStorage.removeItem('cs_pending');localStorage.removeItem('cs_pendingn');
+    setOnlineState(true);
+    if(window._toast)window._toast('Back online &mdash; '+n+' pending change(s) synced.','success','&#128225;');
+    return true;
+  }catch(e){setOnlineState(true);return false}
+}
+window._markPendingSync=markPendingSync;
+window._flushPendingSync=flushPendingSync;
+(function(){
+  if(navigator.serviceWorker){
+    navigator.serviceWorker.addEventListener('message',function(e){
+      if(e.data&&e.data.type==='FLUSH_SYNC')flushPendingSync();
+    });
   }
-  update();
-  window.addEventListener('online',update);
-  window.addEventListener('offline',update);
+  window.addEventListener('online',function(){flushPendingSync()});
+  window.addEventListener('offline',function(){setOnlineState(false)});
+  window.addEventListener('load',function(){setOnlineState(isOnline())});
+  setOnlineState(isOnline());
 })();
 
 // Document-level event delegation for Android WebView (catches touch/click events that per-element handlers miss)
@@ -1750,6 +2084,20 @@ nav(cur);update();
   if(t.id==='termClose'||t.closest('#termClose')){e.preventDefault();if(window._closeTerminal)window._closeTerminal();return}
   if(t.id==='termMin'||t.closest('#termMin')){e.preventDefault();if(window._toggleTermMinimize)window._toggleTermMinimize();return}
 },{passive:false});
+window.addEventListener('hashchange',function(){
+  var h=window.location.hash||'';
+  if(h.indexOf('#sync=')===0){window.location.reload();return}
+  if(h==='#terminal'){if(window._openTerminal)window._openTerminal();window.location.hash='';return}
+  var sid=h.substring(1);
+  if(sid&&document.getElementById('sec-'+sid)){window.S(sid);window.location.hash=''}
+});
+var _h0=window.location.hash||'';
+if(_h0&&_h0.indexOf('#sync=')!==0){
+  setTimeout(function(){
+    if(_h0==='#terminal'){if(window._openTerminal)window._openTerminal();window.location.hash=''}
+    else{var s0=_h0.substring(1);if(document.getElementById('sec-'+s0)){window.S(s0);window.location.hash=''}}
+  },120);
+}
 })();
 
 

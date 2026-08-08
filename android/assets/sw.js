@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cybersec-hub-v3';
+const CACHE_NAME = 'cybersec-hub-v5';
 const ASSETS = [
   '/',
   '/index.html',
@@ -43,6 +43,19 @@ self.addEventListener('fetch', e => {
       }).catch(() => cached);
 
       return cached || fetchPromise;
+    })
+  );
+});
+
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('sync', e => {
+  if (e.tag !== 'cybersec-sync') return;
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window' }).then(clients => {
+      clients.forEach(c => c.postMessage({ type: 'FLUSH_SYNC' }));
     })
   );
 });
