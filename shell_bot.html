@@ -7,9 +7,9 @@
   <span>Streak: <span class="streak-num" id="streakNum">0</span></span>
 </div>
 
-<div class="toast-container" id="toastContainer"></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-<div class="shortcut-modal" id="shortcutModal">
+<div class="shortcut-modal" id="shortcutModal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
   <div class="shortcut-box">
     <h3>&#9881; Keyboard Shortcuts</h3>
     <div class="shortcut-row"><span class="sc-label">Search</span><kbd>Ctrl + K</kbd></div>
@@ -18,17 +18,18 @@
     <div class="shortcut-row"><span class="sc-label">Terminal</span><kbd>Ctrl + `</kbd></div>
     <div class="shortcut-row"><span class="sc-label">Previous section</span><kbd>Alt + &#8592;</kbd></div>
     <div class="shortcut-row"><span class="sc-label">Next section</span><kbd>Alt + &#8594;</kbd></div>
+    <div class="shortcut-row"><span class="sc-label">Theme</span><kbd>Ctrl + Shift + T</kbd></div>
     <div class="shortcut-row"><span class="sc-label">Close panel</span><kbd>Esc</kbd></div>
     <div class="shortcut-row"><span class="sc-label">Shortcuts</span><kbd>?</kbd></div>
     <button class="sc-close" onclick="document.getElementById('shortcutModal').classList.remove('show')">Close</button>
   </div>
 </div>
 
-<nav class="bottom-nav" id="bottomNav">
-  <div class="bn-item active" data-tab="home"><span class="bn-icon">&#9670;</span>Home</div>
-  <div class="bn-item" data-tab="modules"><span class="bn-icon">&#9776;</span>Topics</div>
-  <div class="bn-item" data-tab="labs"><span class="bn-icon">&#9881;</span>Labs</div>
-  <div class="bn-item" data-tab="progress"><span class="bn-icon">&#9733;</span>Progress</div>
+<nav class="bottom-nav" id="bottomNav" role="tablist" aria-label="Main navigation">
+  <div class="bn-item active" data-tab="home" role="tab" tabindex="0" aria-selected="true"><span class="bn-icon">&#9670;</span>Home</div>
+  <div class="bn-item" data-tab="modules" role="tab" tabindex="-1" aria-selected="false"><span class="bn-icon">&#9776;</span>Topics</div>
+  <div class="bn-item" data-tab="labs" role="tab" tabindex="-1" aria-selected="false"><span class="bn-icon">&#9881;</span>Labs</div>
+  <div class="bn-item" data-tab="progress" role="tab" tabindex="-1" aria-selected="false"><span class="bn-icon">&#9733;</span>Progress</div>
 </nav>
 
 <script>
@@ -135,7 +136,7 @@ tryRestoreBackup();
 
 function toast(msg,type,icon){
   var tc=document.getElementById('toastContainer');
-  while(tc.children.length>=3){var old=tc.firstChild;old.classList.add('out');setTimeout(function(){if(old.parentElement)old.remove()},300)}
+  if(tc.children.length>=3){var old=tc.firstChild;old.classList.add('out');setTimeout(function(){if(old.parentElement)old.remove()},300)}
   var t=document.createElement('div');
   t.className='toast '+(type||'info');
   t.innerHTML='<span class="toast-icon">'+(icon||'&#9432;')+'</span><span>'+msg+'</span><button class="toast-close" onclick="this.parentElement.classList.add(\'out\');setTimeout(function(){t.remove()},300)">&times;</button>';
@@ -187,7 +188,10 @@ function nav(sid){
     else if(sid==='progress'&&tab==='progress')active=true;
     else if(sid!=='home'&&sid!=='labs'&&sid!=='progress'&&tab==='modules')active=true;
     b.classList.toggle('active',active);
+    b.setAttribute('aria-selected',active?'true':'false');
+    if(active)b.tabIndex=0;else b.tabIndex=-1;
   });
+  document.querySelectorAll('.n-it').forEach(function(n){if(n.dataset.s===sid)n.setAttribute('aria-current','true');else n.removeAttribute('aria-current')});
 }
 
 function update(){
@@ -219,13 +223,16 @@ function update(){
 function buildNav(){
   let sNav=document.getElementById('sNav');
   sNav.innerHTML='';
-  let homeEl=document.createElement('div');homeEl.className='sb-home';homeEl.innerHTML='&#9670; Home';homeEl.onclick=function(){window.S('home')};sNav.appendChild(homeEl);
+  let homeEl=document.createElement('div');homeEl.className='sb-home';homeEl.innerHTML='&#9670; Home';homeEl.onclick=function(){window.S('home')};homeEl.setAttribute('role','button');homeEl.setAttribute('tabindex','0');homeEl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();homeEl.click()}});sNav.appendChild(homeEl);
   SEC.forEach(function(s){
     if(s.s==='home')return;
     let ch=document.createElement('div');ch.className='n-ch exp';ch.innerHTML='<span class="ci">'+s.c+'</span><span class="ct">'+s.t+'</span><span class="ca">&#9654;</span>';
+    ch.setAttribute('role','button');ch.setAttribute('tabindex','0');ch.setAttribute('aria-expanded','true');ch.setAttribute('aria-label',s.t+' section menu');
     let items=document.createElement('div');items.className='n-items show';
     let it=document.createElement('div');it.className='n-it';it.dataset.s=s.s;
     it.innerHTML='<span class="n-ck" data-s="'+s.s+'">'+(done[s.s]?'&#10003;':'')+'</span><span>'+s.t+'</span>';
+    it.setAttribute('role','button');it.setAttribute('tabindex','0');
+    it.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();it.click()}});
     if(done[s.s])it.classList.add('done');
     if(cur===s.s)it.classList.add('act');
     it.onclick=function(e){if(e.target.classList.contains('n-ck'))return;window.S(s.s)};
@@ -248,7 +255,8 @@ function buildNav(){
       save();update();checkBadges();
     };
     items.appendChild(it);
-    ch.onclick=function(){ch.classList.toggle('exp');items.classList.toggle('show')};
+    ch.onclick=function(){ch.classList.toggle('exp');items.classList.toggle('show');ch.setAttribute('aria-expanded',ch.classList.contains('exp')?'true':'false')};
+    ch.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();ch.click()}});
     sNav.appendChild(ch);sNav.appendChild(items);
   });
 }
@@ -398,7 +406,13 @@ function initNav(){
 }
 
 function initCollapsibles(){
-  document.querySelectorAll('.col-h').forEach(function(h){h.onclick=function(){h.classList.toggle('op');h.nextElementSibling.classList.toggle('op')}});
+  document.querySelectorAll('.col-h').forEach(function(h){
+    h.setAttribute('role','button');h.setAttribute('tabindex','0');
+    var sync=function(){h.setAttribute('aria-expanded',h.classList.contains('op')?'true':'false')};
+    h.onclick=function(){h.classList.toggle('op');h.nextElementSibling.classList.toggle('op');sync()};
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}});
+    sync();
+  });
 }
 
 function initCopyButtons(){
@@ -415,6 +429,11 @@ function initQuizzes(){
     var explain=q.querySelector('.q-explain');
     var answered=false;
     opts.forEach(function(o){
+      o.setAttribute('role','button');
+      o.setAttribute('tabindex','0');
+      o.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();o.click()}
+      });
       o.onclick=function(){
         if(answered)return;answered=true;
         totalQuizzes++;
@@ -1731,6 +1750,10 @@ document.addEventListener('keydown',function(e){
     e.preventDefault();
     nav('glossary');
   }
+  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key||'').toLowerCase()==='t'){
+    e.preventDefault();
+    cycleTheme();
+  }
   if(e.key==='Escape'){
     var sm=document.getElementById('sm');if(sm.classList.contains('show')){sm.classList.remove('show');return}
     var sc=document.getElementById('shortcutModal');if(sc.classList.contains('show')){sc.classList.remove('show');return}
@@ -1753,7 +1776,8 @@ document.addEventListener('keydown',function(e){
 });
 
 function initBottomNav(){
-  document.querySelectorAll('.bn-item').forEach(function(b){
+  var tabs=document.querySelectorAll('.bn-item');
+  tabs.forEach(function(b){
     b.onclick=function(){
       var tab=b.dataset.tab;
       if(tab==='home'){window.S('home')}
@@ -1772,9 +1796,19 @@ function initBottomNav(){
       }
       else if(tab==='labs'){window.S('labs')}
       else if(tab==='progress'){window.S('progress')}
-      document.querySelectorAll('.bn-item').forEach(function(x){x.classList.remove('active')});
-      b.classList.add('active');
+      document.querySelectorAll('.bn-item').forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false');x.tabIndex=-1});
+      b.classList.add('active');b.setAttribute('aria-selected','true');b.tabIndex=0;
     };
+    b.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click();return}
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        var list=Array.prototype.slice.call(document.querySelectorAll('.bn-item'));
+        var idx=list.indexOf(b);
+        var next=list[(idx+(e.key==='ArrowRight'?1:-1)+list.length)%list.length];
+        next.focus();next.click();
+      }
+    });
   });
 }
 
@@ -1820,7 +1854,48 @@ function initGlossary(){
   renderGlossary();
 }
 window.renderGlossary=renderGlossary;
-buildNav();initSearch();initNav();initCollapsibles();initCopyButtons();initQuizzes();initTerminal();initHomeCards();initExercises();initBoot();initBottomNav();initReadingTime();initGlossary();initSync();
+// --- Theme system (dark / light / system / high-contrast) ---
+var THEME_ORDER=['dark','light','system','hc'];
+var THEME_ICON={dark:'&#9789;',light:'&#9728;',system:'&#9680;',hc:'&#9673;'};
+var THEME_NAME={dark:'Dark theme',light:'Light theme',system:'System theme',hc:'High-contrast theme'};
+function resolveTheme(pref){
+  if(pref==='system'){
+    try{if(window.matchMedia('(prefers-color-scheme: light)').matches)return 'light'}catch(e){}
+    return 'dark';
+  }
+  return pref==='light'?'light':'dark';
+}
+function applyTheme(pref,silent){
+  pref=pref||localStorage.getItem('cs_theme')||'dark';
+  var hc=pref==='hc';
+  var base=hc?'dark':resolveTheme(pref);
+  var el=document.documentElement;
+  el.setAttribute('data-theme',base);
+  if(hc)el.setAttribute('data-hc','on');else el.removeAttribute('data-hc');
+  var btn=document.getElementById('themeBtn');
+  if(btn){btn.innerHTML=THEME_ICON[pref];btn.title='Theme: '+THEME_NAME[pref]+' (click or Ctrl+Shift+T)'}
+  if(!silent&&window._toast)window._toast(THEME_NAME[pref],'info',THEME_ICON[pref]);
+}
+function cycleTheme(){
+  var cur=localStorage.getItem('cs_theme')||'dark';
+  var i=THEME_ORDER.indexOf(cur);if(i<0)i=0;
+  var next=THEME_ORDER[(i+1)%THEME_ORDER.length];
+  localStorage.setItem('cs_theme',next);
+  applyTheme(next);
+}
+function initTheme(){
+  applyTheme(null,true);
+  var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: light)'):null;
+  if(mq){
+    var onSys=function(){if((localStorage.getItem('cs_theme')||'dark')==='system')applyTheme('system',true)};
+    if(mq.addEventListener)mq.addEventListener('change',onSys);else if(mq.addListener)mq.addListener(onSys);
+  }
+  var btn=document.getElementById('themeBtn');
+  if(btn)btn.onclick=cycleTheme;
+}
+window._cycleTheme=cycleTheme;
+window._applyTheme=applyTheme;
+buildNav();initSearch();initTheme();initNav();initCollapsibles();initCopyButtons();initQuizzes();initTerminal();initHomeCards();initExercises();initBoot();initBottomNav();initReadingTime();initGlossary();initSync();
 migrateLegacyXp();updateXpBadge();
 // Achievements (badges + daily challenge)
 var BADGES=[
