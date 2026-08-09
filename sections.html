@@ -1690,8 +1690,8 @@
 <div class="quiz">
   <h4>&#128221; Quick Quiz</h4>
   <p>Which practice is core to OS hardening?</p>
-  <div class="q-opt" data-correct="true">A. Enabling every service</div>
-  <div class="q-opt" data-correct="false">B. Disabling unnecessary services and ports</div>
+  <div class="q-opt" data-correct="false">A. Enabling every service</div>
+  <div class="q-opt" data-correct="true">B. Disabling unnecessary services and ports</div>
   <div class="q-opt" data-correct="false">C. Giving all users admin</div>
   <div class="q-opt" data-correct="false">D. Disabling logs</div>
   <div class="q-explain">Reducing attack surface by disabling unneeded services is a hardening baseline.</div>
@@ -2081,7 +2081,7 @@
   <div class="q-opt" data-correct="false">B. The WiFi password length</div>
   <div class="q-opt" data-correct="false">C. MAC filtering</div>
   <div class="q-opt" data-correct="false">D. Client certificates</div>
-  <div class="q-explain">WPS PINs (often 8 digits) are vulnerable to offline cracking.</div>
+  <div class="q-explain">WPS PINs are 8 digits but only ~11,000 effective combinations (last digit is a checksum), making them brute-forceable — and vulnerable to offline PIN recovery via Pixie Dust.</div>
 </div>
 </div>
 
@@ -3037,8 +3037,8 @@
 <div class="quiz">
   <h4>&#128221; Quick Quiz</h4>
   <p>Testing a system you own without anyone's permission is:</p>
-  <div class="q-opt" data-correct="true">A. Always illegal</div>
-  <div class="q-opt" data-correct="false">B. Legal because you own it</div>
+  <div class="q-opt" data-correct="false">A. Always illegal</div>
+  <div class="q-opt" data-correct="true">B. Legal because you own it</div>
   <div class="q-opt" data-correct="false">C. Only legal if the device is registered</div>
   <div class="q-opt" data-correct="false">D. Fine if you don't share results</div>
   <div class="q-explain">Hacking others' systems is illegal; your own systems are your business.</div>

@@ -45,7 +45,8 @@ if(window.desktopAPI&&!window.AndroidBridge){
     importProgress:function(){return window.desktopAPI.importProgress()},
     setReminder:function(h,m){window.desktopAPI.setReminder(h,m)},
     clearReminder:function(){window.desktopAPI.clearReminder()},
-    getReminderTime:function(){return window.desktopAPI.getReminderTime()}
+    getReminderTime:function(){return window.desktopAPI.getReminderTime()},
+    vibrateDevice:function(ms){}
   };
 }
 window._isAndroid=!!window.AndroidBridge&&!window.desktopAPI;
@@ -171,6 +172,7 @@ function nav(sid){
     if(sid==='labs'&&window.renderLabs)window.renderLabs();
     if(sid==='progress'&&window.Progress)window.Progress.render();
     if(sid==='glossary'&&window.renderGlossary)window.renderGlossary();
+    if(sid==='notes'&&window.renderNotes)window.renderNotes();
   },180);
   document.querySelectorAll('.n-it').forEach(n=>n.classList.remove('act'));
   let navEl=document.querySelector('.n-it[data-s="'+sid+'"]');
@@ -965,8 +967,8 @@ function completeLabStep(lab,idx){
   if(idx!==count)return;
   st[lab.id]=count+1;
   saveLabState(st);
-  addLabXp(LAB_STEP_XP);
   var isLabComplete=(count+1)>=lab.steps.length;
+  addLabXp(isLabComplete?LAB_STEP_XP+LAB_BONUS_XP:LAB_STEP_XP);
   var det=document.getElementById('labDetail');
   if(window._spawnConfetti&&det){
     var r=det.getBoundingClientRect();
@@ -1895,6 +1897,63 @@ function initTheme(){
 }
 window._cycleTheme=cycleTheme;
 window._applyTheme=applyTheme;
+// --- My Notes section ---
+var NOTES_KEY='cs_notes';
+function getNotes(){try{return JSON.parse(localStorage.getItem(NOTES_KEY)||'[]')}catch(e){return []}}
+function setNotes(a){localStorage.setItem(NOTES_KEY,JSON.stringify(a))}
+var noteSaveTimer=null;
+function flashNoteSave(txt){
+  var ind=document.getElementById('noteSaveInd');
+  if(!ind)return;
+  ind.textContent=txt||'Saved';
+  ind.classList.add('show');
+  clearTimeout(noteSaveTimer);
+  noteSaveTimer=setTimeout(function(){ind.classList.remove('show')},1200);
+}
+function renderNotes(){
+  var c=document.getElementById('notesContainer');
+  if(!c)return;
+  var notes=getNotes();
+  if(!notes.length){
+    c.innerHTML='<div class="note-empty">No notes yet — tap "+ New Note" to start.</div>';
+    return;
+  }
+  c.innerHTML='';
+  notes.forEach(function(n,i){
+    var card=document.createElement('div');
+    card.className='note-card';
+    card.innerHTML='<div contenteditable="true" placeholder="Write something..."></div><div class="note-meta"><span class="note-date">'+escapeHtml(n.date||'')+'</span><span class="note-del" role="button" tabindex="0" title="Delete note">&#10005; Delete</span></div>';
+    var ed=card.querySelector('[contenteditable]');
+    ed.textContent=n.text||'';
+    var del=card.querySelector('.note-del');
+    del.onclick=function(){
+      var a=getNotes();a.splice(i,1);setNotes(a);
+      renderNotes();
+      flashNoteSave('Saved');
+      toast('Note deleted','info','&#10005;');
+    };
+    del.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();del.click()}});
+    ed.addEventListener('input',function(){
+      var a=getNotes();
+      a[i]={text:(ed.innerText!==undefined?ed.innerText:ed.textContent)||'',date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
+      setNotes(a);
+      flashNoteSave('Saved');
+    });
+    c.appendChild(card);
+  });
+}
+window.renderNotes=renderNotes;
+window._doAddNote=function(ev){
+  if(ev&&ev.preventDefault)ev.preventDefault();
+  var a=getNotes();
+  a.unshift({text:'',date:new Date().toLocaleDateString()});
+  setNotes(a);
+  renderNotes();
+  var c=document.getElementById('notesContainer');
+  if(c){var ed=c.querySelector('.note-card [contenteditable]');if(ed)setTimeout(function(){ed.focus()},50)}
+  flashNoteSave('New note added');
+  toast('New note added','success','&#10003;');
+};
 buildNav();initSearch();initTheme();initNav();initCollapsibles();initCopyButtons();initQuizzes();initTerminal();initHomeCards();initExercises();initBoot();initBottomNav();initReadingTime();initGlossary();initSync();
 migrateLegacyXp();updateXpBadge();
 // Achievements (badges + daily challenge)

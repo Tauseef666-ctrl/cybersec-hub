@@ -37,6 +37,7 @@ html[data-theme="light"]{
   --bdr:rgba(15,23,42,.12);--bdr2:rgba(15,23,42,.2);
   --txt:#161b26;--txt2:rgba(15,23,42,.66);--txt3:rgba(15,23,42,.5);
   --grn:#15803d;--grn2:rgba(21,128,61,.12);--grn3:rgba(21,128,61,.07);
+  --cyn:#0284c7;--pur:#7c3aed;--red:#dc2626;--org:#c2410c;--yel:#a16207;--pnk:#db2777;
   --card:rgba(15,23,42,.035);--card-bdr:rgba(15,23,42,.09);
   --glow:0 0 25px -12px rgba(21,128,61,.5);
   --bar:rgba(255,255,255,.92);--bar2:rgba(255,255,255,.97);
@@ -116,7 +117,7 @@ a{color:var(--cyn);text-decoration:none}a:hover{color:var(--grn)}
 .progress-ring svg{transform:rotate(-90deg)}
 .progress-ring circle{fill:none;stroke-width:6;stroke-linecap:round}
 .progress-ring .ring-bg{stroke:var(--bdr)}
-.progress-ring .ring-fg{stroke:var(--grn);stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)}
+.progress-ring .ring-fg{stroke:var(--grn);stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)}
 .progress-ring .ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.95rem;font-weight:700;color:var(--grn)}
 .progress-ring-label{font-size:.6rem;color:var(--txt3);text-transform:uppercase;letter-spacing:.5px;font-family:var(--mono)}
 
@@ -224,7 +225,7 @@ code{font-family:var(--mono);background:var(--grn2);color:var(--grn);padding:1px
 .activity .steps{counter-reset:step;list-style:none;margin-left:0;padding-left:0}
 .activity .steps li{counter-increment:step;position:relative;padding-left:28px;margin-bottom:6px;color:var(--txt2);line-height:1.4;font-size:.82rem}
 .activity .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:20px;height:20px;background:var(--cyn);color:var(--bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;font-family:var(--mono)}
-.activity .hint{margin-top:8px;padding:6px 10px;background:rgba(0,0,0,.3);border-radius:5px;font-size:.75rem;color:var(--txt3);border-left:2px solid var(--yel)}
+.activity .hint{margin-top:8px;padding:6px 10px;background:var(--bg1);border-radius:5px;font-size:.75rem;color:var(--txt3);border-left:2px solid var(--yel)}
 .activity .hint::before{content:'Hint: ';color:var(--yel);font-weight:600}
 
 .quiz{background:rgba(250,204,21,.03);border:1px solid rgba(250,204,21,.15);border-radius:10px;padding:16px 18px;margin:14px 0;position:relative}
@@ -233,13 +234,13 @@ code{font-family:var(--mono);background:var(--grn2);color:var(--grn);padding:1px
 .q-opt:hover{border-color:var(--yel);transform:translateX(2px)}
 .q-opt.correct{background:rgba(74,222,128,.08);border-color:var(--grn);color:var(--grn);cursor:default}
 .q-opt.wrong{background:rgba(239,68,68,.08);border-color:var(--red);color:var(--red);cursor:default}
-.q-explain{display:none;margin-top:6px;padding:6px 10px;background:rgba(0,0,0,.3);border-radius:5px;font-size:.78rem;color:var(--txt2)}.q-explain.show{display:block;animation:fadeIn .2s}
+.q-explain{display:none;margin-top:6px;padding:6px 10px;background:var(--bg1);border-radius:5px;font-size:.78rem;color:var(--txt2)}.q-explain.show{display:block;animation:fadeIn .2s}
 
 .ex-block{background:rgba(56,189,248,.03);border:1px solid rgba(56,189,248,.18);border-radius:10px;padding:16px 18px;margin:14px 0;position:relative}
 .ex-block h4{color:var(--cyn);font-family:var(--mono);margin-top:4px;margin-bottom:8px;font-size:.85rem}
 .ex-task{font-size:.82rem;color:var(--txt2);margin-bottom:8px}
-.ex-task code,.ex-data code{color:var(--cyn);background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.75rem}
-.ex-data{font-family:var(--mono);font-size:.75rem;color:var(--grn);background:rgba(0,0,0,.3);border:1px solid var(--bdr);border-radius:6px;padding:8px 12px;margin:8px 0;word-break:break-all;user-select:all}
+.ex-task code,.ex-data code{color:var(--cyn);background:var(--bg1);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.75rem}
+.ex-data{font-family:var(--mono);font-size:.75rem;color:var(--grn);background:var(--bg1);border:1px solid var(--bdr);border-radius:6px;padding:8px 12px;margin:8px 0;word-break:break-all;user-select:all}
 .ex-verify{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .ex-input{flex:1;min-width:160px;padding:8px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);font-family:var(--mono);font-size:.78rem;outline:none}
 .ex-input:focus{border-color:var(--cyn)}
@@ -463,7 +464,7 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
 .vid-thumb:hover .play-overlay{background:rgba(74,222,128,.15)}
 .play-btn-icon{width:48px;height:48px;border-radius:50%;background:rgba(74,222,128,.9);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#000;box-shadow:0 0 20px rgba(74,222,128,.4);transition:transform .2s}
 .vid-thumb:hover .play-btn-icon{transform:scale(1.1)}
-.vid-thumb .ch-label{position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:var(--txt2);font-size:.65rem;font-family:var(--mono);letter-spacing:.3px}
+.vid-thumb .ch-label{position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:rgba(255,255,255,.9);font-size:.65rem;font-family:var(--mono);letter-spacing:.3px}
 
 #sm{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);align-items:flex-start;justify-content:center;padding-top:14vh}
 #sm.show{display:flex;animation:fadeIn .15s}
@@ -474,7 +475,7 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
 .sri{padding:8px 10px;border-radius:5px;cursor:pointer;transition:all .15s}.sri:hover{background:var(--card)}
 .sri .st{font-weight:500;color:var(--txt);font-size:.82rem}
 .sri .sn{font-size:.72rem;color:var(--txt2);margin-top:3px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.sri mark{background:var(--grn3);color:#001510;border-radius:2px;padding:0 1px}
+.sri mark{background:var(--grn2);color:var(--txt);border-radius:2px;padding:0 1px}
 .sri .s-badge{display:inline-block;font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:var(--grn);border:1px solid var(--grn3);border-radius:4px;padding:1px 5px;margin-left:6px}
 .sri .s-badge.g{color:var(--cyn);border-color:rgba(56,189,248,.35)}
 .sri .st{display:flex;align-items:center;flex-wrap:wrap}
@@ -500,7 +501,7 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
 .d-opt.correct{background:rgba(74,222,128,.08);border-color:var(--grn);color:var(--grn);cursor:default}
 .d-opt.wrong{background:rgba(239,68,68,.08);border-color:var(--red);color:var(--red);cursor:default}
 .d-opt:disabled{cursor:default}
-.d-explain{display:none;margin-top:8px;padding:6px 10px;background:rgba(0,0,0,.3);border-radius:5px;font-size:.78rem;color:var(--txt2)}.d-explain.show{display:block;animation:fadeIn .2s}
+.d-explain{display:none;margin-top:8px;padding:6px 10px;background:var(--bg1);border-radius:5px;font-size:.78rem;color:var(--txt2)}.d-explain.show{display:block;animation:fadeIn .2s}
 .d-done{font-size:.82rem;color:var(--grn);padding:6px 0}
 .d-done.miss{color:var(--txt3)}
 .daily-strip{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bg);border:1px solid var(--bdr);border-radius:10px;margin-bottom:14px}
@@ -533,6 +534,11 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
   .cgrid{grid-template-columns:1fr}
   .term-panel{width:min(360px,calc(100vw - 16px));height:280px;top:56px;left:8px}
   .quiz-streak{top:auto;bottom:60px}
+}
+@media(max-width:400px){
+  #pB,#nB{display:none}
+  .bread{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .xp-badge{display:none}
 }
 @media(min-width:769px)and (orientation:landscape){
   .cw{padding:20px 48px 70px}
@@ -636,12 +642,12 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
 .progress-section .ps-name{flex:1;font-size:.78rem;color:var(--txt);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ps-status{font-size:.65rem;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;flex-shrink:0}
 .ps-status.done{background:rgba(74,222,128,.15);color:var(--grn)}
-.ps-status.pending{background:rgba(255,255,255,.06);color:var(--txt3)}
+.ps-status.pending{background:var(--card);color:var(--txt3)}
 .sync-or{text-align:center;color:var(--txt3);font-size:.75rem;margin:12px 0}
 .sync-status{text-align:center;font-size:.75rem;color:var(--txt2);margin-top:8px;min-height:20px}
 .sync-status.ok{color:var(--grn)}.sync-status.err{color:var(--red)}
 
-.cs-block{background:rgba(56,189,248,.04);border:1px solid rgba(56,189,248,.2);border-radius:10px;padding:14px 16px;margin:12px 0}
+.cs-block{background:rgba(56,189,248,.04);border:1px solid rgba(56,189,248,.2);border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
 .cs-block.cs-flash{animation:exFlash 1.6s ease}
 .cs-head{font-family:var(--mono);font-size:.74rem;font-weight:700;color:var(--cyn);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .cs-table{margin:0;width:100%}
@@ -2435,8 +2441,8 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
 <div class="quiz">
   <h4>&#128221; Quick Quiz</h4>
   <p>Which practice is core to OS hardening?</p>
-  <div class="q-opt" data-correct="true">A. Enabling every service</div>
-  <div class="q-opt" data-correct="false">B. Disabling unnecessary services and ports</div>
+  <div class="q-opt" data-correct="false">A. Enabling every service</div>
+  <div class="q-opt" data-correct="true">B. Disabling unnecessary services and ports</div>
   <div class="q-opt" data-correct="false">C. Giving all users admin</div>
   <div class="q-opt" data-correct="false">D. Disabling logs</div>
   <div class="q-explain">Reducing attack surface by disabling unneeded services is a hardening baseline.</div>
@@ -2826,7 +2832,7 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
   <div class="q-opt" data-correct="false">B. The WiFi password length</div>
   <div class="q-opt" data-correct="false">C. MAC filtering</div>
   <div class="q-opt" data-correct="false">D. Client certificates</div>
-  <div class="q-explain">WPS PINs (often 8 digits) are vulnerable to offline cracking.</div>
+  <div class="q-explain">WPS PINs are 8 digits but only ~11,000 effective combinations (last digit is a checksum), making them brute-forceable — and vulnerable to offline PIN recovery via Pixie Dust.</div>
 </div>
 </div>
 
@@ -3782,8 +3788,8 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
 <div class="quiz">
   <h4>&#128221; Quick Quiz</h4>
   <p>Testing a system you own without anyone's permission is:</p>
-  <div class="q-opt" data-correct="true">A. Always illegal</div>
-  <div class="q-opt" data-correct="false">B. Legal because you own it</div>
+  <div class="q-opt" data-correct="false">A. Always illegal</div>
+  <div class="q-opt" data-correct="true">B. Legal because you own it</div>
   <div class="q-opt" data-correct="false">C. Only legal if the device is registered</div>
   <div class="q-opt" data-correct="false">D. Fine if you don't share results</div>
   <div class="q-explain">Hacking others' systems is illegal; your own systems are your business.</div>
@@ -4080,7 +4086,8 @@ if(window.desktopAPI&&!window.AndroidBridge){
     importProgress:function(){return window.desktopAPI.importProgress()},
     setReminder:function(h,m){window.desktopAPI.setReminder(h,m)},
     clearReminder:function(){window.desktopAPI.clearReminder()},
-    getReminderTime:function(){return window.desktopAPI.getReminderTime()}
+    getReminderTime:function(){return window.desktopAPI.getReminderTime()},
+    vibrateDevice:function(ms){}
   };
 }
 window._isAndroid=!!window.AndroidBridge&&!window.desktopAPI;
@@ -4206,6 +4213,7 @@ function nav(sid){
     if(sid==='labs'&&window.renderLabs)window.renderLabs();
     if(sid==='progress'&&window.Progress)window.Progress.render();
     if(sid==='glossary'&&window.renderGlossary)window.renderGlossary();
+    if(sid==='notes'&&window.renderNotes)window.renderNotes();
   },180);
   document.querySelectorAll('.n-it').forEach(n=>n.classList.remove('act'));
   let navEl=document.querySelector('.n-it[data-s="'+sid+'"]');
@@ -5000,8 +5008,8 @@ function completeLabStep(lab,idx){
   if(idx!==count)return;
   st[lab.id]=count+1;
   saveLabState(st);
-  addLabXp(LAB_STEP_XP);
   var isLabComplete=(count+1)>=lab.steps.length;
+  addLabXp(isLabComplete?LAB_STEP_XP+LAB_BONUS_XP:LAB_STEP_XP);
   var det=document.getElementById('labDetail');
   if(window._spawnConfetti&&det){
     var r=det.getBoundingClientRect();
@@ -5930,6 +5938,63 @@ function initTheme(){
 }
 window._cycleTheme=cycleTheme;
 window._applyTheme=applyTheme;
+// --- My Notes section ---
+var NOTES_KEY='cs_notes';
+function getNotes(){try{return JSON.parse(localStorage.getItem(NOTES_KEY)||'[]')}catch(e){return []}}
+function setNotes(a){localStorage.setItem(NOTES_KEY,JSON.stringify(a))}
+var noteSaveTimer=null;
+function flashNoteSave(txt){
+  var ind=document.getElementById('noteSaveInd');
+  if(!ind)return;
+  ind.textContent=txt||'Saved';
+  ind.classList.add('show');
+  clearTimeout(noteSaveTimer);
+  noteSaveTimer=setTimeout(function(){ind.classList.remove('show')},1200);
+}
+function renderNotes(){
+  var c=document.getElementById('notesContainer');
+  if(!c)return;
+  var notes=getNotes();
+  if(!notes.length){
+    c.innerHTML='<div class="note-empty">No notes yet — tap "+ New Note" to start.</div>';
+    return;
+  }
+  c.innerHTML='';
+  notes.forEach(function(n,i){
+    var card=document.createElement('div');
+    card.className='note-card';
+    card.innerHTML='<div contenteditable="true" placeholder="Write something..."></div><div class="note-meta"><span class="note-date">'+escapeHtml(n.date||'')+'</span><span class="note-del" role="button" tabindex="0" title="Delete note">&#10005; Delete</span></div>';
+    var ed=card.querySelector('[contenteditable]');
+    ed.textContent=n.text||'';
+    var del=card.querySelector('.note-del');
+    del.onclick=function(){
+      var a=getNotes();a.splice(i,1);setNotes(a);
+      renderNotes();
+      flashNoteSave('Saved');
+      toast('Note deleted','info','&#10005;');
+    };
+    del.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();del.click()}});
+    ed.addEventListener('input',function(){
+      var a=getNotes();
+      a[i]={text:(ed.innerText!==undefined?ed.innerText:ed.textContent)||'',date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
+      setNotes(a);
+      flashNoteSave('Saved');
+    });
+    c.appendChild(card);
+  });
+}
+window.renderNotes=renderNotes;
+window._doAddNote=function(ev){
+  if(ev&&ev.preventDefault)ev.preventDefault();
+  var a=getNotes();
+  a.unshift({text:'',date:new Date().toLocaleDateString()});
+  setNotes(a);
+  renderNotes();
+  var c=document.getElementById('notesContainer');
+  if(c){var ed=c.querySelector('.note-card [contenteditable]');if(ed)setTimeout(function(){ed.focus()},50)}
+  flashNoteSave('New note added');
+  toast('New note added','success','&#10003;');
+};
 buildNav();initSearch();initTheme();initNav();initCollapsibles();initCopyButtons();initQuizzes();initTerminal();initHomeCards();initExercises();initBoot();initBottomNav();initReadingTime();initGlossary();initSync();
 migrateLegacyXp();updateXpBadge();
 // Achievements (badges + daily challenge)
