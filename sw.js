@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cybersec-hub-v5';
+const CACHE_NAME = 'cybersec-hub-v6';
 const ASSETS = [
   '/',
   '/index.html',
@@ -29,6 +29,21 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request).then(response => {
+        if (response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(e.request, clone).catch(() => {});
+          });
+        }
+        return response;
+      }).catch(() => caches.match(e.request))
+    );
+    return;
+  }
 
   e.respondWith(
     caches.match(e.request).then(cached => {
