@@ -2,14 +2,14 @@ const zlib = require('zlib')
 const fs = require('fs')
 const path = require('path')
 
-const SIZE = 256
-const CX = SIZE / 2
-const CY = SIZE / 2
-const RADIUS = 100
-
 const BG = [10, 13, 13]
 const GREEN = [74, 222, 128]
 const GREEN_DIM = [40, 160, 80]
+
+function renderIcon(SIZE) {
+  const CX = SIZE / 2
+  const CY = SIZE / 2
+  const RADIUS = Math.round(SIZE * 0.390625)
 
 function hexVertices(cx, cy, r) {
   const verts = []
@@ -135,11 +135,19 @@ const png = Buffer.concat([
   pngChunk('IDAT', compressed),
   pngChunk('IEND', Buffer.alloc(0))
 ])
+  return png
+}
 
 // --- Write PNG ---
+const png = renderIcon(256)
 const pngOut = path.join(__dirname, 'icon.png')
 fs.writeFileSync(pngOut, png)
 console.log('Generated icon:', pngOut, `(${png.length} bytes)`)
+
+const trayPng = renderIcon(64)
+const trayOut = path.join(__dirname, 'tray.png')
+fs.writeFileSync(trayOut, trayPng)
+console.log('Generated icon:', trayOut, `(${trayPng.length} bytes)`)
 
 // --- Write .icns (wraps PNG in macOS icon container) ---
 function writeIcns(pngData, outPath) {

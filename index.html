@@ -4047,9 +4047,24 @@ td{padding:6px 8px;border:1px solid var(--bdr);color:var(--txt2);vertical-align:
 </nav>
 
 <script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(err){console.warn('SW registration failed:',err)})}
-window._isAndroid=!!window.AndroidBridge;
+if('serviceWorker' in navigator&&!window.desktopAPI){navigator.serviceWorker.register('sw.js').catch(function(err){console.warn('SW registration failed:',err)})}
+if(window.desktopAPI&&!window.AndroidBridge){
+  window.AndroidBridge={
+    isOnline:function(){return navigator.onLine},
+    saveToFile:function(f,d){window.desktopAPI.saveFile(f,d)},
+    loadFromFile:function(f){return window.desktopAPI.loadFile(f)},
+    shareText:function(s,t){window.desktopAPI.shareText(s,t);if(typeof toast==='function')toast('Copied to clipboard! Share it.','success','&#10003;')},
+    shareProgress:function(t){window.AndroidBridge.shareText('CyberSec Hub Progress',t)},
+    exportProgress:function(j){window.desktopAPI.exportProgress(j)},
+    importProgress:function(){return window.desktopAPI.importProgress()},
+    setReminder:function(h,m){window.desktopAPI.setReminder(h,m)},
+    clearReminder:function(){window.desktopAPI.clearReminder()},
+    getReminderTime:function(){return window.desktopAPI.getReminderTime()}
+  };
+}
+window._isAndroid=!!window.AndroidBridge&&!window.desktopAPI;
 if(window._isAndroid){localStorage.setItem('cs_installed','1');localStorage.setItem('cs_platform','android')}
+else if(window.desktopAPI){localStorage.setItem('cs_installed','1');localStorage.setItem('cs_platform','desktop')}
 window._deferredPrompt=null;
 if(!window._isAndroid){
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window._deferredPrompt=e;if(!localStorage.getItem('cs_install_dismissed')){setTimeout(function(){showInstallBanner()},3000)}});
@@ -5198,7 +5213,7 @@ score:function(){
   },
   reminder:function(args){
     var a=(args||'').trim().toLowerCase();
-    if(!window.AndroidBridge)return 'reminder: this feature needs the Android app. On web you can still set a daily habit manually.';
+    if(!window.AndroidBridge)return 'reminder: this feature needs the desktop or Android app. On web you can still set a daily habit manually.';
     if(a==='status'){
       var t='';
       try{t=window.AndroidBridge.getReminderTime?window.AndroidBridge.getReminderTime():''}catch(e){}
