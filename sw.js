@@ -1,14 +1,15 @@
-const CACHE_NAME = 'cybersec-hub-v6';
+const CACHE_NAME = 'cybersec-hub-v7';
 const ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/icon-192.svg',
   '/icon-512.svg',
-  '/fonts/JetBrainsMono-Regular.ttf',
-  '/fonts/JetBrainsMono-Bold.ttf',
-  '/fonts/Inter-Regular.ttf',
-  '/fonts/Inter-Bold.ttf'
+  '/fonts/JetBrainsMono-Regular.woff2',
+  '/fonts/JetBrainsMono-Medium.woff2',
+  '/fonts/JetBrainsMono-SemiBold.woff2',
+  '/fonts/JetBrainsMono-Bold.woff2',
+  '/fonts/InterVariable.woff2'
 ];
 
 self.addEventListener('install', e => {

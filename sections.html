@@ -1,46 +1,108 @@
 
 <div class="sc vis" id="sec-home" data-cat="" data-title="Home">
-  <div class="home-hero">
-    <div class="home-hero-grid"></div>
-    <div class="hero-orb g"></div>
-    <div class="hero-orb c"></div>
-    <div class="hero-orb p"></div>
-    <h1 class="hero-glow"><span class="hg">Cyber</span><span class="hc">Sec</span> Hub</h1>
-    <p>Master cybersecurity from zero to advanced. Interactive labs, quizzes, and hands-on activities.</p>
-  </div>
-  <div class="boot-term">
-    <div class="boot-line">[ OK ] mounting termux-fs ...</div>
-    <div class="boot-line">[ OK ] starting recon-shell ...</div>
-    <div class="boot-line">[ OK ] loading lab sandbox v2.3 ...</div>
-    <div class="boot-line">[ OK ] syncing progress ...</div>
-    <div class="boot-line active hero-glow">root@cybersec:~$ welcome, operator_<span class="boot-cursor">&#9608;</span></div>
-  </div>
-  <div class="hstats">
-    <div class="hs gradient-border"><div class="sn">25</div><div class="sl">Sections</div></div>
-    <div class="hs gradient-border"><div class="sn">200+</div><div class="sl">Quizzes</div></div>
-    <div class="hs gradient-border"><div class="sn">100+</div><div class="sl">Tools</div></div>
-  </div>
-  <div class="qstart gradient-border">
-    <h3>&#9670; Start Here</h3>
-    <ol>
-      <li>Begin with <strong>Foundations</strong> &rarr; <strong>Linux</strong> &rarr; <strong>Termux</strong></li>
-      <li>Learn <strong>Networking</strong> &rarr; <strong>Recon/OSINT</strong> &rarr; <strong>Scanning</strong></li>
-      <li>Practice <strong>Ethical Hacking</strong> &rarr; <strong>Exploitation</strong></li>
-      <li>Specialize: <strong>Bug Bounty</strong>, <strong>Web Security</strong>, <strong>Red Team</strong></li>
-    </ol>
-  </div>
-  <div class="qstart gradient-border" id="quickRef">
-    <h3>&#128269; Quick Reference</h3>
-    <div class="qr-grid">
-      <div class="qr-btn" onclick="window.S('glossary')"><span class="qr-ico">&#128218;</span><span>Glossary</span><small>Search 90+ security terms</small></div>
-      <div class="qr-btn" onclick="document.getElementById('shortcutModal').classList.add('show')"><span class="qr-ico">&#9881;</span><span>Shortcuts</span><small>Ctrl+K search, Ctrl+1-9 nav</small></div>
+  <div class="home-wrap">
+    <section class="home-hero" aria-labelledby="heroTitle">
+      <div class="home-hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow-b" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1 id="heroTitle"><span class="hg">Cyber</span><span class="hc">Sec</span> Hub</h1>
+        <p>Master cybersecurity from zero to advanced with interactive labs, quizzes and hands-on activities. Built to run offline, on any device.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" onclick="window._startLearning && window._startLearning()">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Start learning
+          </button>
+          <button class="btn btn-ghost" type="button" onclick="window.S('labs')">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flask"/></svg>Explore labs
+          </button>
+        </div>
+        <div class="hero-mini">
+          <span><b>25</b> sections</span><span class="dot"></span>
+          <span><b>200+</b> quizzes</span><span class="dot"></span>
+          <span><b>100+</b> tools</span>
+        </div>
+      </div>
+      <div class="hero-terminal">
+        <div class="hero-term-bar" aria-hidden="true">
+          <span class="td r"></span><span class="td y"></span><span class="td g"></span>
+          <span class="hero-term-title">cybersec — boot.log</span>
+          <span class="hero-term-live">ready</span>
+        </div>
+        <div class="boot-term">
+          <div class="boot-line">[ OK ] mounting termux-fs ...</div>
+          <div class="boot-line">[ OK ] starting recon-shell ...</div>
+          <div class="boot-line">[ OK ] loading lab sandbox v2.3 ...</div>
+          <div class="boot-line">[ OK ] syncing progress ...</div>
+          <div class="boot-line active hero-glow">root@cybersec:~$ welcome, operator_<span class="boot-cursor">&#9608;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="startHereTitle">
+      <div class="home-section-head">
+        <div>
+          <h2 id="startHereTitle">Start here</h2>
+          <p>A four-phase route from absolute beginner to hands-on practitioner. Follow it in order, or jump to what you need.</p>
+        </div>
+        <span class="hs-meta">4 phases &middot; 25 sections</span>
+      </div>
+      <ol class="learn-path">
+        <li data-phase="core" data-go="foundations">
+          <span class="lp-num">01</span>
+          <span class="lp-text"><b>Core foundations</b><span>Foundations &rarr; Linux &rarr; Termux &rarr; Networking</span></span>
+          <span class="lp-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+        </li>
+        <li data-phase="offense" data-go="recon">
+          <span class="lp-num">02</span>
+          <span class="lp-text"><b>Offensive security</b><span>Recon &rarr; Scanning &rarr; Exploitation &rarr; Bug bounty</span></span>
+          <span class="lp-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+        </li>
+        <li data-phase="defense" data-go="websecurity">
+          <span class="lp-num">03</span>
+          <span class="lp-text"><b>Defense &amp; analysis</b><span>Web security &rarr; Forensics &rarr; Malware &rarr; Cloud</span></span>
+          <span class="lp-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+        </li>
+        <li data-phase="ops" data-go="homelab">
+          <span class="lp-num">04</span>
+          <span class="lp-text"><b>Operations &amp; career</b><span>Red team &rarr; Blue team &rarr; Home lab &rarr; Career</span></span>
+          <span class="lp-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+        </li>
+      </ol>
+    </section>
+
+    <div class="home-panels">
+      <section class="home-panel" id="quickRef" aria-labelledby="quickRefTitle">
+        <h3 id="quickRefTitle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Quick reference<span class="hp-kicker">Always available</span></h3>
+        <div class="qr-grid">
+          <div class="qr-btn" role="button" tabindex="0" onclick="window.S('glossary')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.S('glossary')}">
+            <span class="qr-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <span>Glossary</span>
+            <small>Search 90+ security terms</small>
+          </div>
+          <div class="qr-btn" role="button" tabindex="0" onclick="document.getElementById('shortcutModal').classList.add('show')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('shortcutModal').classList.add('show')}">
+            <span class="qr-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
+            <span>Shortcuts</span>
+            <small>Ctrl+K search, Ctrl+1-9 nav</small>
+          </div>
+        </div>
+      </section>
+      <section class="home-panel" id="dailyCard" aria-labelledby="dailyTitle">
+        <h3 id="dailyTitle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>Daily challenge<span class="hp-kicker">+25 XP</span></h3>
+        <div class="daily-body" id="dailyBody">Loading...</div>
+      </section>
     </div>
+
+    <section aria-labelledby="curriculumTitle">
+      <div class="home-section-head">
+        <div>
+          <h2 id="curriculumTitle">The curriculum</h2>
+          <p>Every section builds on the last &mdash; read the material, take the quiz, then complete the practical lab.</p>
+        </div>
+        <span class="hs-meta" id="curriculumMeta">0/25 complete</span>
+      </div>
+      <div id="homeCards"></div>
+    </section>
   </div>
-  <div class="qstart gradient-border" id="dailyCard">
-    <h3>&#127919; Daily Challenge</h3>
-    <div class="daily-body" id="dailyBody">Loading...</div>
-  </div>
-  <div class="cgrid" id="homeCards"></div>
 </div>
 
 <div class="sc" id="sec-foundations" data-cat="Foundations" data-title="Cybersecurity Foundations">
@@ -68,7 +130,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('foundations','Oielgo_hvRE')"><img src="https://img.youtube.com/vi/Oielgo_hvRE/mqdefault.jpg" alt="Networking Course" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Networking Course</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What are the three pillars of the CIA Triad?</p>
   <div class="q-opt" data-correct="false">A. Control, Intelligence, Access</div>
   <div class="q-opt" data-correct="true">B. Confidentiality, Integrity, Availability</div>
@@ -84,7 +146,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('foundations','Oielgo_hvRE')"><img src="https://img.youtube.com/vi/Oielgo_hvRE/mqdefault.jpg" alt="Networking Course" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Networking Course</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the first stage of the Cyber Kill Chain?</p>
   <div class="q-opt" data-correct="false">A. Exploitation</div>
   <div class="q-opt" data-correct="false">B. Delivery</div>
@@ -100,7 +162,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('foundations','Oielgo_hvRE')"><img src="https://img.youtube.com/vi/Oielgo_hvRE/mqdefault.jpg" alt="Networking Course" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Networking Course</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which NIST CSF function involves identifying cybersecurity risks?</p>
   <div class="q-opt" data-correct="false">A. Detect</div>
   <div class="q-opt" data-correct="false">B. Recover</div>
@@ -116,7 +178,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('foundations','Oielgo_hvRE')"><img src="https://img.youtube.com/vi/Oielgo_hvRE/mqdefault.jpg" alt="Networking Course" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Networking Course</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What does 'Defense in Depth' refer to?</p>
   <div class="q-opt" data-correct="true">A. Layered security controls</div>
   <div class="q-opt" data-correct="false">B. Deep packet inspection</div>
@@ -126,7 +188,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which component of the AAA framework determines what an authenticated user is allowed to do?</p>
   <div class="q-opt" data-correct="false">A. Authentication</div>
   <div class="q-opt" data-correct="false">B. Accounting</div>
@@ -135,7 +197,7 @@
   <div class="q-explain">Authorization defines the permissions granted to an authenticated identity; Authentication proves identity, Accounting logs activity.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Data is silently altered by an attacker. Which CIA pillar has been violated?</p>
   <div class="q-opt" data-correct="false">A. Confidentiality</div>
   <div class="q-opt" data-correct="true">B. Integrity</div>
@@ -144,7 +206,7 @@
   <div class="q-explain">Integrity means data is accurate and unmodified. Unauthorized changes are an integrity breach.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>A company decides to keep a low-likelihood risk without extra controls. Which treatment is this?</p>
   <div class="q-opt" data-correct="false">A. Mitigate</div>
   <div class="q-opt" data-correct="false">B. Transfer</div>
@@ -153,7 +215,7 @@
   <div class="q-explain">Accepting a risk is a documented management decision when the cost of controls exceeds the risk.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>The PCI DSS framework applies mainly to which kind of data?</p>
   <div class="q-opt" data-correct="false">A. Healthcare records</div>
   <div class="q-opt" data-correct="true">B. Payment card data</div>
@@ -190,7 +252,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('linux','sWbUDq4S6Y8')"><img src="https://img.youtube.com/vi/sWbUDq4S6Y8/mqdefault.jpg" alt="freeCodeCamp" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">freeCodeCamp</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which Linux distribution is the industry standard for penetration testing?</p>
   <div class="q-opt" data-correct="true">A. Kali Linux</div>
   <div class="q-opt" data-correct="false">B. Fedora</div>
@@ -206,7 +268,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('linux','sWbUDq4S6Y8')"><img src="https://img.youtube.com/vi/sWbUDq4S6Y8/mqdefault.jpg" alt="freeCodeCamp" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">freeCodeCamp</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which command recursively searches for files by name?</p>
   <div class="q-opt" data-correct="true">A. find / -name</div>
   <div class="q-opt" data-correct="false">B. locate</div>
@@ -222,7 +284,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('linux','sWbUDq4S6Y8')"><img src="https://img.youtube.com/vi/sWbUDq4S6Y8/mqdefault.jpg" alt="freeCodeCamp" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">freeCodeCamp</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What does the SUID permission bit do?</p>
   <div class="q-opt" data-correct="false">A. Makes a file hidden</div>
   <div class="q-opt" data-correct="true">B. Runs the executable as the file owner</div>
@@ -238,7 +300,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('linux','sWbUDq4S6Y8')"><img src="https://img.youtube.com/vi/sWbUDq4S6Y8/mqdefault.jpg" alt="freeCodeCamp" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">freeCodeCamp</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What does the shebang (#!) specify?</p>
   <div class="q-opt" data-correct="true">A. The interpreter to run the script</div>
   <div class="q-opt" data-correct="false">B. The working directory</div>
@@ -248,7 +310,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which directory stores system logs on a standard Linux box?</p>
   <div class="q-opt" data-correct="false">A. /etc</div>
   <div class="q-opt" data-correct="true">B. /var/log</div>
@@ -257,7 +319,7 @@
   <div class="q-explain">/var/log holds system and application logs such as syslog, auth.log, and kern.log.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What permissions does chmod 755 give the file owner?</p>
   <div class="q-opt" data-correct="false">A. Read only</div>
   <div class="q-opt" data-correct="false">B. Read and execute</div>
@@ -266,7 +328,7 @@
   <div class="q-explain">7 = rwx for the owner, 5 = r-x for group and others.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which command reports the disk usage of a directory?</p>
   <div class="q-opt" data-correct="true">A. du</div>
   <div class="q-opt" data-correct="false">B. df</div>
@@ -275,7 +337,7 @@
   <div class="q-explain">du measures directory sizes; df reports filesystem free space.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>In /etc/passwd, the x in the password field means:</p>
   <div class="q-opt" data-correct="false">A. Password is empty</div>
   <div class="q-opt" data-correct="true">B. Password is encrypted in /etc/shadow</div>
@@ -310,7 +372,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('termux','HElZqb3Mq1g')"><img src="https://img.youtube.com/vi/HElZqb3Mq1g/mqdefault.jpg" alt="LearnLinuxTV" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">LearnLinuxTV</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Where should you install Termux from?</p>
   <div class="q-opt" data-correct="false">A. Google Play Store</div>
   <div class="q-opt" data-correct="false">B. Samsung Galaxy Store</div>
@@ -326,7 +388,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('termux','HElZqb3Mq1g')"><img src="https://img.youtube.com/vi/HElZqb3Mq1g/mqdefault.jpg" alt="LearnLinuxTV" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">LearnLinuxTV</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What command cleans the package cache?</p>
   <div class="q-opt" data-correct="false">A. pkg cache --clear</div>
   <div class="q-opt" data-correct="false">B. rm /var/cache/*</div>
@@ -342,7 +404,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('termux','HElZqb3Mq1g')"><img src="https://img.youtube.com/vi/HElZqb3Mq1g/mqdefault.jpg" alt="LearnLinuxTV" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">LearnLinuxTV</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What companion app enables Android hardware access from Termux?</p>
   <div class="q-opt" data-correct="false">A. Termux:Styling</div>
   <div class="q-opt" data-correct="true">B. Termux:API</div>
@@ -358,7 +420,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('termux','HElZqb3Mq1g')"><img src="https://img.youtube.com/vi/HElZqb3Mq1g/mqdefault.jpg" alt="LearnLinuxTV" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">LearnLinuxTV</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which tool is used for automated SQL injection attacks?</p>
   <div class="q-opt" data-correct="false">A. John the Ripper</div>
   <div class="q-opt" data-correct="true">B. SQLMap</div>
@@ -368,7 +430,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which package manager is native to Termux?</p>
   <div class="q-opt" data-correct="false">A. apt</div>
   <div class="q-opt" data-correct="true">B. pkg</div>
@@ -377,7 +439,7 @@
   <div class="q-explain">pkg is Termux's apt wrapper tuned for Android's environment.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which command gives Termux access to shared Android storage?</p>
   <div class="q-opt" data-correct="true">A. termux-setup-storage</div>
   <div class="q-opt" data-correct="false">B. termux-storage</div>
@@ -386,7 +448,7 @@
   <div class="q-explain">termux-setup-storage creates ~/storage links to shared folders like Pictures and Downloads.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Termux can run a full Linux environment on Android:</p>
   <div class="q-opt" data-correct="false">A. Only with root</div>
   <div class="q-opt" data-correct="true">B. Without root, in an unprivileged sandbox</div>
@@ -395,7 +457,7 @@
   <div class="q-explain">Termux runs unprivileged in Android's sandbox and does not require root.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which command upgrades every package in Termux?</p>
   <div class="q-opt" data-correct="false">A. pkg update</div>
   <div class="q-opt" data-correct="true">B. pkg upgrade -y</div>
@@ -430,7 +492,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('networking','Oielgo_hvRE')"><img src="https://img.youtube.com/vi/Oielgo_hvRE/mqdefault.jpg" alt="Networking Course" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Networking Course</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which OSI layer handles IP addressing and routing?</p>
   <div class="q-opt" data-correct="false">A. Layer 7</div>
   <div class="q-opt" data-correct="true">B. Layer 3</div>
@@ -446,7 +508,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('networking','Oielgo_hvRE')"><img src="https://img.youtube.com/vi/Oielgo_hvRE/mqdefault.jpg" alt="Networking Course" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Networking Course</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>How many usable hosts are in a /28 subnet?</p>
   <div class="q-opt" data-correct="false">A. 30</div>
   <div class="q-opt" data-correct="false">B. 62</div>
@@ -462,7 +524,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('networking','Oielgo_hvRE')"><img src="https://img.youtube.com/vi/Oielgo_hvRE/mqdefault.jpg" alt="Networking Course" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Networking Course</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the TCP three-way handshake sequence?</p>
   <div class="q-opt" data-correct="false">A. SYN → ACK → SYN-ACK</div>
   <div class="q-opt" data-correct="true">B. SYN → SYN-ACK → ACK</div>
@@ -478,7 +540,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('networking','Oielgo_hvRE')"><img src="https://img.youtube.com/vi/Oielgo_hvRE/mqdefault.jpg" alt="Networking Course" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Networking Course</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the difference between IDS and IPS?</p>
   <div class="q-opt" data-correct="false">A. IDS is hardware</div>
   <div class="q-opt" data-correct="false">B. IDS blocks, IPS alerts</div>
@@ -488,7 +550,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>At which OSI layer does a router make forwarding decisions?</p>
   <div class="q-opt" data-correct="false">A. Layer 1</div>
   <div class="q-opt" data-correct="false">B. Layer 2</div>
@@ -497,7 +559,7 @@
   <div class="q-explain">Routers operate at the Network layer (L3) using IP addresses; switches use L2 MAC addresses.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which protocol translates domain names into IP addresses?</p>
   <div class="q-opt" data-correct="false">A. DHCP</div>
   <div class="q-opt" data-correct="true">B. DNS</div>
@@ -506,7 +568,7 @@
   <div class="q-explain">DNS (Domain Name System) resolves names like example.com to IP addresses.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the default subnet mask for a /24 network?</p>
   <div class="q-opt" data-correct="false">A. 255.0.0.0</div>
   <div class="q-opt" data-correct="false">B. 255.255.0.0</div>
@@ -515,7 +577,7 @@
   <div class="q-explain">A /24 (255.255.255.0) provides 256 addresses, 254 usable.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which port is the default for HTTPS?</p>
   <div class="q-opt" data-correct="false">A. 80</div>
   <div class="q-opt" data-correct="true">B. 443</div>
@@ -550,7 +612,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('recon','qwA6MmbeGNo')"><img src="https://img.youtube.com/vi/qwA6MmbeGNo/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which type of recon involves direct interaction with the target?</p>
   <div class="q-opt" data-correct="true">A. Active</div>
   <div class="q-opt" data-correct="false">B. Covert</div>
@@ -566,7 +628,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('recon','qwA6MmbeGNo')"><img src="https://img.youtube.com/vi/qwA6MmbeGNo/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which tool indexes internet-connected devices for recon?</p>
   <div class="q-opt" data-correct="true">A. Shodan</div>
   <div class="q-opt" data-correct="false">B. Hydra</div>
@@ -582,7 +644,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('recon','qwA6MmbeGNo')"><img src="https://img.youtube.com/vi/qwA6MmbeGNo/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which DNS record type specifies mail servers?</p>
   <div class="q-opt" data-correct="false">A. TXT</div>
   <div class="q-opt" data-correct="false">B. CNAME</div>
@@ -598,7 +660,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('recon','qwA6MmbeGNo')"><img src="https://img.youtube.com/vi/qwA6MmbeGNo/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool identifies the technology stack of a website?</p>
   <div class="q-opt" data-correct="false">A. Nmap</div>
   <div class="q-opt" data-correct="true">B. Wappalyzer</div>
@@ -608,7 +670,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which service returns domain registration and registrar information?</p>
   <div class="q-opt" data-correct="false">A. DNS</div>
   <div class="q-opt" data-correct="true">B. WHOIS</div>
@@ -617,7 +679,7 @@
   <div class="q-explain">WHOIS reveals registrar, creation/expiry dates, and name servers.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Using Google search operators to find exposed files is called:</p>
   <div class="q-opt" data-correct="true">A. Google Dorking</div>
   <div class="q-opt" data-correct="false">B. SEO testing</div>
@@ -626,7 +688,7 @@
   <div class="q-explain">Dorks like site:, filetype:, and intitle: reveal unindexed data via search engines.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which service indexes internet-exposed devices and banners?</p>
   <div class="q-opt" data-correct="true">A. Shodan</div>
   <div class="q-opt" data-correct="false">B. LinkedIn</div>
@@ -635,7 +697,7 @@
   <div class="q-explain">Shodan scans the internet and lets you search devices, ports, and banners.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Passive footprinting means:</p>
   <div class="q-opt" data-correct="false">A. Actively probing the target</div>
   <div class="q-opt" data-correct="true">B. Gathering info without touching the target</div>
@@ -670,7 +732,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('scanning','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What Nmap flag performs a stealthy SYN scan?</p>
   <div class="q-opt" data-correct="false">A. -sT</div>
   <div class="q-opt" data-correct="false">B. -sV</div>
@@ -686,7 +748,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('scanning','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is a default SNMP community string?</p>
   <div class="q-opt" data-correct="false">A. admin</div>
   <div class="q-opt" data-correct="false">B. manager</div>
@@ -702,7 +764,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('scanning','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the open-source alternative to Nessus?</p>
   <div class="q-opt" data-correct="true">A. OpenVAS</div>
   <div class="q-opt" data-correct="false">B. Metasploit</div>
@@ -718,7 +780,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('scanning','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the default TTL for most Linux systems?</p>
   <div class="q-opt" data-correct="true">A. 64</div>
   <div class="q-opt" data-correct="false">B. 32</div>
@@ -728,7 +790,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which nmap option performs a TCP connect scan?</p>
   <div class="q-opt" data-correct="false">A. -sS</div>
   <div class="q-opt" data-correct="true">B. -sT</div>
@@ -737,7 +799,7 @@
   <div class="q-explain">-sT completes the full three-way handshake; -sS is the stealthier SYN scan.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which nmap option enables service/version detection?</p>
   <div class="q-opt" data-correct="false">A. -O</div>
   <div class="q-opt" data-correct="false">B. -p</div>
@@ -746,7 +808,7 @@
   <div class="q-explain">-sV interrogates open ports to identify the running service version.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Nmap marks a port as what when a firewall drops the probe?</p>
   <div class="q-opt" data-correct="false">A. open</div>
   <div class="q-opt" data-correct="false">B. closed</div>
@@ -755,7 +817,7 @@
   <div class="q-explain">Filtered means no response was received, typically due to firewall rules.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Enumeration mainly extracts:</p>
   <div class="q-opt" data-correct="true">A. Banners and service details for exploitation</div>
   <div class="q-opt" data-correct="false">B. Password hashes</div>
@@ -790,7 +852,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('ethicalhack','fNzpcB7ODxQ')"><img src="https://img.youtube.com/vi/fNzpcB7ODxQ/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What engagement type provides no prior knowledge to the tester?</p>
   <div class="q-opt" data-correct="true">A. Black Box</div>
   <div class="q-opt" data-correct="false">B. White Box</div>
@@ -806,7 +868,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('ethicalhack','fNzpcB7ODxQ')"><img src="https://img.youtube.com/vi/fNzpcB7ODxQ/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What framework provides exploit modules and payloads?</p>
   <div class="q-opt" data-correct="true">A. Metasploit</div>
   <div class="q-opt" data-correct="false">B. Burp Suite</div>
@@ -822,7 +884,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('ethicalhack','fNzpcB7ODxQ')"><img src="https://img.youtube.com/vi/fNzpcB7ODxQ/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is spear phishing?</p>
   <div class="q-opt" data-correct="false">A. Physical access attack</div>
   <div class="q-opt" data-correct="false">B. Phone-based social engineering</div>
@@ -838,7 +900,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('ethicalhack','fNzpcB7ODxQ')"><img src="https://img.youtube.com/vi/fNzpcB7ODxQ/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What should be included in every penetration test report?</p>
   <div class="q-opt" data-correct="true">A. Executive summary and recommendations</div>
   <div class="q-opt" data-correct="false">B. Employee personal data</div>
@@ -848,7 +910,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which penetration testing phase happens before any testing begins?</p>
   <div class="q-opt" data-correct="false">A. Reconnaissance</div>
   <div class="q-opt" data-correct="true">B. Pre-engagement</div>
@@ -857,7 +919,7 @@
   <div class="q-explain">Pre-engagement defines scope, rules of engagement, and legal authorization.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>In a white-box test, the tester:</p>
   <div class="q-opt" data-correct="false">A. Has no information about the target</div>
   <div class="q-opt" data-correct="true">B. Gets full architecture and credentials</div>
@@ -866,7 +928,7 @@
   <div class="q-explain">White-box testing provides complete internal knowledge for deep review.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Rules of Engagement specify:</p>
   <div class="q-opt" data-correct="false">A. Attack tool pricing</div>
   <div class="q-opt" data-correct="true">B. Targets, timing, and allowed techniques</div>
@@ -875,7 +937,7 @@
   <div class="q-explain">ROE documents authorized scope, schedule, and permitted actions.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>In the Cyber Kill Chain, what follows Delivery?</p>
   <div class="q-opt" data-correct="false">A. Reconnaissance</div>
   <div class="q-opt" data-correct="false">B. Weaponization</div>
@@ -910,7 +972,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('exploitation','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the primary interface for Metasploit?</p>
   <div class="q-opt" data-correct="false">A. msfrpc</div>
   <div class="q-opt" data-correct="true">B. msfconsole</div>
@@ -926,7 +988,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('exploitation','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What does ASLR do to prevent buffer overflows?</p>
   <div class="q-opt" data-correct="false">A. Makes stack executable</div>
   <div class="q-opt" data-correct="true">B. Randomizes memory addresses</div>
@@ -942,7 +1004,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('exploitation','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What type of XSS persists in the database?</p>
   <div class="q-opt" data-correct="false">A. DOM-based</div>
   <div class="q-opt" data-correct="false">B. Reflected</div>
@@ -958,7 +1020,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('exploitation','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool hooks browsers for post-exploitation?</p>
   <div class="q-opt" data-correct="false">A. Metasploit</div>
   <div class="q-opt" data-correct="false">B. Burp Suite</div>
@@ -968,7 +1030,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which Metasploit payload gives an interactive, scriptable session?</p>
   <div class="q-opt" data-correct="false">A. shell_reverse</div>
   <div class="q-opt" data-correct="true">B. Meterpreter</div>
@@ -977,7 +1039,7 @@
   <div class="q-explain">Meterpreter runs in-memory and offers commands like sysinfo, migrate, and upload.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>A buffer overflow occurs when:</p>
   <div class="q-opt" data-correct="false">A. A program reads past EOF</div>
   <div class="q-opt" data-correct="true">B. Data written exceeds the buffer's capacity</div>
@@ -986,7 +1048,7 @@
   <div class="q-explain">Overwriting adjacent memory can corrupt state or hijack execution.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>The component that runs after a vulnerability is triggered is the:</p>
   <div class="q-opt" data-correct="false">A. Exploit</div>
   <div class="q-opt" data-correct="true">B. Payload</div>
@@ -995,7 +1057,7 @@
   <div class="q-explain">The exploit delivers the bug; the payload performs the action (shell, etc.).</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>A NOP sled is used to:</p>
   <div class="q-opt" data-correct="false">A. Encrypt the payload</div>
   <div class="q-opt" data-correct="true">B. Reliably land on shellcode in memory</div>
@@ -1030,7 +1092,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('bugbounty','TTw-EY7F1rM')"><img src="https://img.youtube.com/vi/TTw-EY7F1rM/mqdefault.jpg" alt="NetworkChuck" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">NetworkChuck</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which platform is one of the largest bug bounty platforms?</p>
   <div class="q-opt" data-correct="false">A. GitHub</div>
   <div class="q-opt" data-correct="true">B. HackerOne</div>
@@ -1046,7 +1108,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('bugbounty','TTw-EY7F1rM')"><img src="https://img.youtube.com/vi/TTw-EY7F1rM/mqdefault.jpg" alt="NetworkChuck" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">NetworkChuck</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which vulnerability type often pays premium bounties?</p>
   <div class="q-opt" data-correct="true">A. SQL injection</div>
   <div class="q-opt" data-correct="false">B. Verbose error messages</div>
@@ -1062,7 +1124,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('bugbounty','TTw-EY7F1rM')"><img src="https://img.youtube.com/vi/TTw-EY7F1rM/mqdefault.jpg" alt="NetworkChuck" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">NetworkChuck</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool is essential for intercepting and modifying web requests?</p>
   <div class="q-opt" data-correct="true">A. Burp Suite</div>
   <div class="q-opt" data-correct="false">B. Wireshark</div>
@@ -1078,7 +1140,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('bugbounty','TTw-EY7F1rM')"><img src="https://img.youtube.com/vi/TTw-EY7F1rM/mqdefault.jpg" alt="NetworkChuck" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">NetworkChuck</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the most important element of a bug bounty report?</p>
   <div class="q-opt" data-correct="true">A. Clear steps to reproduce</div>
   <div class="q-opt" data-correct="false">B. Number of screenshots</div>
@@ -1088,7 +1150,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Responsible disclosure means:</p>
   <div class="q-opt" data-correct="false">A. Posting the bug publicly first</div>
   <div class="q-opt" data-correct="true">B. Privately notifying the vendor and allowing time to fix</div>
@@ -1097,7 +1159,7 @@
   <div class="q-explain">Responsible/coordinated disclosure gives the vendor a head start on patching.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which bug class is often a great first find for beginners?</p>
   <div class="q-opt" data-correct="false">A. Zero-day kernel bug</div>
   <div class="q-opt" data-correct="true">B. IDOR (Insecure Direct Object Reference)</div>
@@ -1106,7 +1168,7 @@
   <div class="q-explain">IDORs only require changing an object reference (e.g. ?id=2) and are common.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>You discover a vulnerability in an out-of-scope asset. You should:</p>
   <div class="q-opt" data-correct="false">A. Test it anyway</div>
   <div class="q-opt" data-correct="true">B. Stop and report it only if the policy allows</div>
@@ -1115,7 +1177,7 @@
   <div class="q-explain">Testing out-of-scope assets violates policy and may be illegal.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>A strong bug report includes:</p>
   <div class="q-opt" data-correct="false">A. A vague description</div>
   <div class="q-opt" data-correct="true">B. Reproduction steps, impact, and evidence</div>
@@ -1150,7 +1212,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('tools','sWbUDq4S6Y8')"><img src="https://img.youtube.com/vi/sWbUDq4S6Y8/mqdefault.jpg" alt="freeCodeCamp" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">freeCodeCamp</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which tool is the fastest port scanner available?</p>
   <div class="q-opt" data-correct="true">A. Masscan</div>
   <div class="q-opt" data-correct="false">B. Nmap</div>
@@ -1166,7 +1228,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('tools','sWbUDq4S6Y8')"><img src="https://img.youtube.com/vi/sWbUDq4S6Y8/mqdefault.jpg" alt="freeCodeCamp" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">freeCodeCamp</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool maps Active Directory attack paths?</p>
   <div class="q-opt" data-correct="false">A. Mimikatz</div>
   <div class="q-opt" data-correct="false">B. Responder</div>
@@ -1182,7 +1244,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('tools','sWbUDq4S6Y8')"><img src="https://img.youtube.com/vi/sWbUDq4S6Y8/mqdefault.jpg" alt="freeCodeCamp" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">freeCodeCamp</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the primary tool for intercepting web traffic?</p>
   <div class="q-opt" data-correct="true">A. Burp Suite</div>
   <div class="q-opt" data-correct="false">B. Wireshark</div>
@@ -1198,7 +1260,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('tools','sWbUDq4S6Y8')"><img src="https://img.youtube.com/vi/sWbUDq4S6Y8/mqdefault.jpg" alt="freeCodeCamp" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">freeCodeCamp</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which tool provides GPU-accelerated password cracking?</p>
   <div class="q-opt" data-correct="false">A. Medusa</div>
   <div class="q-opt" data-correct="true">B. Hashcat</div>
@@ -1208,7 +1270,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which tool intercepts and modifies HTTP traffic for web testing?</p>
   <div class="q-opt" data-correct="false">A. Wireshark</div>
   <div class="q-opt" data-correct="true">B. Burp Suite</div>
@@ -1217,7 +1279,7 @@
   <div class="q-explain">Burp Suite proxies requests so you can edit and replay them.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which tool analyzes pcap network captures?</p>
   <div class="q-opt" data-correct="true">A. Wireshark</div>
   <div class="q-opt" data-correct="false">B. Aircrack-ng</div>
@@ -1226,7 +1288,7 @@
   <div class="q-explain">Wireshark decodes packets and protocols from live traffic or capture files.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which tool brute-forces web directories and subdomains?</p>
   <div class="q-opt" data-correct="false">A. Nikto</div>
   <div class="q-opt" data-correct="true">B. Gobuster</div>
@@ -1235,7 +1297,7 @@
   <div class="q-explain">gobuster fuzzes directories/files; Nikto scans known server vulns.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which tool automates SQL injection exploitation?</p>
   <div class="q-opt" data-correct="true">A. Sqlmap</div>
   <div class="q-opt" data-correct="false">B. Nuclei</div>
@@ -1270,7 +1332,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('privesc','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the first command to check for Linux privesc vectors?</p>
   <div class="q-opt" data-correct="false">A. uname -a</div>
   <div class="q-opt" data-correct="true">B. sudo -l</div>
@@ -1286,7 +1348,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('privesc','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What Windows vulnerability allows MSI installation as SYSTEM?</p>
   <div class="q-opt" data-correct="false">A. BlueKeep</div>
   <div class="q-opt" data-correct="true">B. AlwaysInstallElevated</div>
@@ -1302,7 +1364,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('privesc','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What kernel vulnerability exploits a race condition in memory management?</p>
   <div class="q-opt" data-correct="false">A. Heartbleed</div>
   <div class="q-opt" data-correct="true">B. DirtyCow</div>
@@ -1318,7 +1380,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('privesc','wNA4CLG-OSM')"><img src="https://img.youtube.com/vi/wNA4CLG-OSM/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What privilege is required for Windows token impersonation?</p>
   <div class="q-opt" data-correct="false">A. SeRestorePrivilege</div>
   <div class="q-opt" data-correct="false">B. SeDebugPrivilege</div>
@@ -1328,7 +1390,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which Linux attribute lets a binary run with its owner's privileges?</p>
   <div class="q-opt" data-correct="false">A. SGID</div>
   <div class="q-opt" data-correct="true">B. SUID</div>
@@ -1337,7 +1399,7 @@
   <div class="q-explain">SUID (setuid, 4000) runs the file as its owner — a classic privesc vector.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>The command sudo -l reveals:</p>
   <div class="q-opt" data-correct="false">A. All system users</div>
   <div class="q-opt" data-correct="true">B. Commands you may run with sudo</div>
@@ -1346,7 +1408,7 @@
   <div class="q-explain">sudo -l lists permitted commands, useful for finding escalation paths.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Kernel exploits target:</p>
   <div class="q-opt" data-correct="false">A. Weak passwords</div>
   <div class="q-opt" data-correct="true">B. Vulnerabilities in the operating system kernel</div>
@@ -1355,7 +1417,7 @@
   <div class="q-explain">Kernel bugs can grant root access; match the exploit to the exact kernel version.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which is a common Windows privilege escalation vector?</p>
   <div class="q-opt" data-correct="true">A. Unquoted service paths</div>
   <div class="q-opt" data-correct="false">B. Raw sockets</div>
@@ -1390,7 +1452,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('postexp','56NDgBOSpUg')"><img src="https://img.youtube.com/vi/56NDgBOSpUg/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool provides DNS-based command and control?</p>
   <div class="q-opt" data-correct="true">A. dnscat2</div>
   <div class="q-opt" data-correct="false">B. Metasploit</div>
@@ -1406,7 +1468,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('postexp','56NDgBOSpUg')"><img src="https://img.youtube.com/vi/56NDgBOSpUg/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What AD attack requests Kerberos service tickets for offline cracking?</p>
   <div class="q-opt" data-correct="false">A. Pass-the-Hash</div>
   <div class="q-opt" data-correct="false">B. AS-REP Roasting</div>
@@ -1422,7 +1484,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('postexp','56NDgBOSpUg')"><img src="https://img.youtube.com/vi/56NDgBOSpUg/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the industry-standard commercial C2 framework?</p>
   <div class="q-opt" data-correct="false">A. Sliver</div>
   <div class="q-opt" data-correct="true">B. Cobalt Strike</div>
@@ -1438,7 +1500,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('postexp','56NDgBOSpUg')"><img src="https://img.youtube.com/vi/56NDgBOSpUg/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool modifies file timestamps to hide evidence?</p>
   <div class="q-opt" data-correct="true">A. Timestomp</div>
   <div class="q-opt" data-correct="false">B. shred</div>
@@ -1448,7 +1510,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Persistence techniques are used to:</p>
   <div class="q-opt" data-correct="false">A. Boost performance</div>
   <div class="q-opt" data-correct="true">B. Maintain access across reboots</div>
@@ -1457,7 +1519,7 @@
   <div class="q-explain">Persistence (cron, services, SSH keys) keeps access after the target restarts.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Pivoting lets an attacker:</p>
   <div class="q-opt" data-correct="false">A. Hide their identity</div>
   <div class="q-opt" data-correct="true">B. Reach internal hosts through a compromised one</div>
@@ -1466,7 +1528,7 @@
   <div class="q-explain">The compromised host becomes a relay to the internal network.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which technique dumps credentials from Windows memory?</p>
   <div class="q-opt" data-correct="true">A. Mimikatz</div>
   <div class="q-opt" data-correct="false">B. Nmap</div>
@@ -1475,7 +1537,7 @@
   <div class="q-explain">Mimikatz extracts plaintext passwords, hashes, and Kerberos tickets.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Data exfiltration is:</p>
   <div class="q-opt" data-correct="false">A. Encrypting data at rest</div>
   <div class="q-opt" data-correct="true">B. Unauthorized removal of data from the network</div>
@@ -1510,7 +1572,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('websecurity','X4eRbHgRawI')"><img src="https://img.youtube.com/vi/X4eRbHgRawI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What SQLi type uses time delays to infer data?</p>
   <div class="q-opt" data-correct="false">A. Out-of-band</div>
   <div class="q-opt" data-correct="false">B. Union-based</div>
@@ -1526,7 +1588,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('websecurity','X4eRbHgRawI')"><img src="https://img.youtube.com/vi/X4eRbHgRawI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which XSS type is permanently stored in the target's database?</p>
   <div class="q-opt" data-correct="true">A. Stored</div>
   <div class="q-opt" data-correct="false">B. DOM-based</div>
@@ -1542,7 +1604,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('websecurity','X4eRbHgRawI')"><img src="https://img.youtube.com/vi/X4eRbHgRawI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What does SSRF allow an attacker to do?</p>
   <div class="q-opt" data-correct="false">A. Execute client-side scripts</div>
   <div class="q-opt" data-correct="true">B. Make the server access internal resources</div>
@@ -1558,7 +1620,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('websecurity','X4eRbHgRawI')"><img src="https://img.youtube.com/vi/X4eRbHgRawI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What JWT attack exploits the none algorithm?</p>
   <div class="q-opt" data-correct="true">A. alg:none bypass</div>
   <div class="q-opt" data-correct="false">B. Token replay</div>
@@ -1568,7 +1630,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What was the #1 OWASP Top 10 category in 2021?</p>
   <div class="q-opt" data-correct="false">A. Injection</div>
   <div class="q-opt" data-correct="true">B. Broken Access Control</div>
@@ -1577,7 +1639,7 @@
   <div class="q-explain">Broken Access Control (A01) includes IDOR and privilege issues.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Stored XSS lets an attacker:</p>
   <div class="q-opt" data-correct="true">A. Execute scripts in every visitor's browser</div>
   <div class="q-opt" data-correct="false">B. Crash the database</div>
@@ -1586,7 +1648,7 @@
   <div class="q-explain">Malicious input persisted on the page runs in other users' browsers.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>SQL injection primarily targets:</p>
   <div class="q-opt" data-correct="false">A. The reverse proxy</div>
   <div class="q-opt" data-correct="true">B. Database queries built from user input</div>
@@ -1595,7 +1657,7 @@
   <div class="q-explain">Unsafe query concatenation lets attackers manipulate SQL logic.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>CSRF forces an authenticated victim to:</p>
   <div class="q-opt" data-correct="false">A. Give away their password</div>
   <div class="q-opt" data-correct="true">B. Perform unintended actions (e.g. transfer funds)</div>
@@ -1630,7 +1692,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('ossecurity','v3iUx2SNspY')"><img src="https://img.youtube.com/vi/v3iUx2SNspY/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What Windows feature provides centralized policy management?</p>
   <div class="q-opt" data-correct="false">A. Registry Editor</div>
   <div class="q-opt" data-correct="false">B. PowerShell</div>
@@ -1646,7 +1708,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('ossecurity','v3iUx2SNspY')"><img src="https://img.youtube.com/vi/v3iUx2SNspY/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool provides file integrity monitoring on Linux?</p>
   <div class="q-opt" data-correct="false">A. auditd</div>
   <div class="q-opt" data-correct="false">B. rsyslog</div>
@@ -1662,7 +1724,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('ossecurity','v3iUx2SNspY')"><img src="https://img.youtube.com/vi/v3iUx2SNspY/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What Windows attack uses NTLM hashes for authentication?</p>
   <div class="q-opt" data-correct="false">A. DCSync</div>
   <div class="q-opt" data-correct="false">B. Golden Ticket</div>
@@ -1678,7 +1740,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('ossecurity','v3iUx2SNspY')"><img src="https://img.youtube.com/vi/v3iUx2SNspY/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What framework maps adversary tactics and techniques?</p>
   <div class="q-opt" data-correct="false">A. NIST CSF</div>
   <div class="q-opt" data-correct="false">B. COBIT</div>
@@ -1688,7 +1750,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which practice is core to OS hardening?</p>
   <div class="q-opt" data-correct="false">A. Enabling every service</div>
   <div class="q-opt" data-correct="true">B. Disabling unnecessary services and ports</div>
@@ -1697,7 +1759,7 @@
   <div class="q-explain">Reducing attack surface by disabling unneeded services is a hardening baseline.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>EDR stands for:</p>
   <div class="q-opt" data-correct="true">A. Endpoint Detection and Response</div>
   <div class="q-opt" data-correct="false">B. Encrypted Data Relay</div>
@@ -1706,7 +1768,7 @@
   <div class="q-explain">EDR monitors endpoints for suspicious behavior and enables response.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Patching mainly reduces risk from:</p>
   <div class="q-opt" data-correct="false">A. Zero-days</div>
   <div class="q-opt" data-correct="true">B. Known vulnerabilities with public fixes</div>
@@ -1715,7 +1777,7 @@
   <div class="q-explain">Most breaches exploit known, patchable vulnerabilities.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>The principle of least privilege means:</p>
   <div class="q-opt" data-correct="false">A. Everyone gets admin</div>
   <div class="q-opt" data-correct="true">B. Users get only the access their role requires</div>
@@ -1750,7 +1812,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('malware','qA0YcYMRWyI')"><img src="https://img.youtube.com/vi/qA0YcYMRWyI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What type of malware encrypts files and demands payment?</p>
   <div class="q-opt" data-correct="false">A. Worm</div>
   <div class="q-opt" data-correct="false">B. Trojan</div>
@@ -1766,7 +1828,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('malware','qA0YcYMRWyI')"><img src="https://img.youtube.com/vi/qA0YcYMRWyI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What free tool provides reverse engineering capabilities comparable to IDA Pro?</p>
   <div class="q-opt" data-correct="false">A. OllyDbg</div>
   <div class="q-opt" data-correct="false">B. x64dbg</div>
@@ -1782,7 +1844,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('malware','qA0YcYMRWyI')"><img src="https://img.youtube.com/vi/qA0YcYMRWyI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool monitors file system, registry, and process activity?</p>
   <div class="q-opt" data-correct="false">A. Nmap</div>
   <div class="q-opt" data-correct="false">B. Ghidra</div>
@@ -1798,7 +1860,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('malware','qA0YcYMRWyI')"><img src="https://img.youtube.com/vi/qA0YcYMRWyI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What register holds the instruction pointer in x86?</p>
   <div class="q-opt" data-correct="false">A. EAX</div>
   <div class="q-opt" data-correct="false">B. ESP</div>
@@ -1808,7 +1870,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which malware spreads without the victim running a file?</p>
   <div class="q-opt" data-correct="false">A. Trojan</div>
   <div class="q-opt" data-correct="true">B. Worm</div>
@@ -1817,7 +1879,7 @@
   <div class="q-explain">Worms self-replicate across networks automatically.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Static malware analysis:</p>
   <div class="q-opt" data-correct="false">A. Executes the sample</div>
   <div class="q-opt" data-correct="true">B. Examines code/strings without running it</div>
@@ -1826,7 +1888,7 @@
   <div class="q-explain">Static analysis inspects bytes, imports, and strings in a safe environment.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>A sandbox is mainly used for:</p>
   <div class="q-opt" data-correct="false">A. Storing backups</div>
   <div class="q-opt" data-correct="true">B. Dynamic analysis of malware in isolation</div>
@@ -1835,7 +1897,7 @@
   <div class="q-explain">Sandboxes run suspicious files while monitoring their behavior.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Ransomware's primary goal is to:</p>
   <div class="q-opt" data-correct="false">A. Steal credentials</div>
   <div class="q-opt" data-correct="true">B. Encrypt data and demand payment</div>
@@ -1870,7 +1932,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('forensics','jrYFwBU7Xrc')"><img src="https://img.youtube.com/vi/jrYFwBU7Xrc/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What should be captured first in forensic investigation?</p>
   <div class="q-opt" data-correct="true">A. Memory dump</div>
   <div class="q-opt" data-correct="false">B. Network traffic</div>
@@ -1886,7 +1948,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('forensics','jrYFwBU7Xrc')"><img src="https://img.youtube.com/vi/jrYFwBU7Xrc/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What Volatility plugin detects injected code in processes?</p>
   <div class="q-opt" data-correct="false">A. hivelist</div>
   <div class="q-opt" data-correct="true">B. malfind</div>
@@ -1902,7 +1964,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('forensics','jrYFwBU7Xrc')"><img src="https://img.youtube.com/vi/jrYFwBU7Xrc/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What NTFS metadata file tracks all file system transactions?</p>
   <div class="q-opt" data-correct="true">A. $LogFile</div>
   <div class="q-opt" data-correct="false">B. $Volume</div>
@@ -1918,7 +1980,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('forensics','jrYFwBU7Xrc')"><img src="https://img.youtube.com/vi/jrYFwBU7Xrc/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the first phase of the NIST Incident Response lifecycle?</p>
   <div class="q-opt" data-correct="false">A. Detection</div>
   <div class="q-opt" data-correct="true">B. Preparation</div>
@@ -1928,7 +1990,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>The very first step of incident forensics is:</p>
   <div class="q-opt" data-correct="false">A. Analyzing the hard drive</div>
   <div class="q-opt" data-correct="true">B. Preserving and securing evidence</div>
@@ -1937,7 +1999,7 @@
   <div class="q-explain">Preserve evidence (image, hashes, chain of custody) before any analysis.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Hashing during acquisition verifies:</p>
   <div class="q-opt" data-correct="true">A. Data integrity</div>
   <div class="q-opt" data-correct="false">B. File ownership</div>
@@ -1946,7 +2008,7 @@
   <div class="q-explain">Matching hashes prove the image is a faithful copy of the original.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Windows prefetch files contain:</p>
   <div class="q-opt" data-correct="false">A. Deleted files</div>
   <div class="q-opt" data-correct="true">B. Program execution history</div>
@@ -1955,7 +2017,7 @@
   <div class="q-explain">Prefetch records recently executed applications with timestamps.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>A forensic image is:</p>
   <div class="q-opt" data-correct="false">A. A compressed archive</div>
   <div class="q-opt" data-correct="true">B. An exact bit-for-bit copy of the drive</div>
@@ -1990,7 +2052,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('wireless','wsa8N_lREN8')"><img src="https://img.youtube.com/vi/wsa8N_lREN8/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which Wi-Fi protocol is resistant to offline dictionary attacks?</p>
   <div class="q-opt" data-correct="true">A. WPA3</div>
   <div class="q-opt" data-correct="false">B. WEP</div>
@@ -2006,7 +2068,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('wireless','wsa8N_lREN8')"><img src="https://img.youtube.com/vi/wsa8N_lREN8/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is Bluesnarfing?</p>
   <div class="q-opt" data-correct="false">A. Jamming Bluetooth signals</div>
   <div class="q-opt" data-correct="true">B. Stealing data via Bluetooth</div>
@@ -2022,7 +2084,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('wireless','wsa8N_lREN8')"><img src="https://img.youtube.com/vi/wsa8N_lREN8/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the most affordable SDR hardware for receiving radio signals?</p>
   <div class="q-opt" data-correct="true">A. RTL-SDR</div>
   <div class="q-opt" data-correct="false">B. Proxmark3</div>
@@ -2038,7 +2100,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('wireless','wsa8N_lREN8')"><img src="https://img.youtube.com/vi/wsa8N_lREN8/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What protocol protects against deauthentication attacks?</p>
   <div class="q-opt" data-correct="false">A. MAC filtering</div>
   <div class="q-opt" data-correct="true">B. PMF (802.11w)</div>
@@ -2048,7 +2110,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Why was WEP abandoned?</p>
   <div class="q-opt" data-correct="false">A. Too fast</div>
   <div class="q-opt" data-correct="true">B. Weak, predictable RC4 encryption</div>
@@ -2057,7 +2119,7 @@
   <div class="q-explain">WEP's 24-bit IVs and RC4 weakness allow cracking in minutes.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>WPA2 uses which encryption standard?</p>
   <div class="q-opt" data-correct="false">A. DES</div>
   <div class="q-opt" data-correct="true">B. AES-CCMP</div>
@@ -2066,7 +2128,7 @@
   <div class="q-explain">WPA2-AES with CCMP replaced the broken TKIP of WPA.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>An evil twin attack:</p>
   <div class="q-opt" data-correct="false">A. Clones the DNS server</div>
   <div class="q-opt" data-correct="true">B. Impersonates a legitimate access point</div>
@@ -2075,7 +2137,7 @@
   <div class="q-explain">The rogue AP uses the same SSID to intercept connections.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>A WPS PIN brute force targets:</p>
   <div class="q-opt" data-correct="true">A. The 8-digit router PIN</div>
   <div class="q-opt" data-correct="false">B. The WiFi password length</div>
@@ -2110,7 +2172,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('crypto','C7vmouDOJYM')"><img src="https://img.youtube.com/vi/C7vmouDOJYM/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which symmetric encryption algorithm is the current industry standard?</p>
   <div class="q-opt" data-correct="false">A. DES</div>
   <div class="q-opt" data-correct="false">B. Blowfish</div>
@@ -2126,7 +2188,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('crypto','C7vmouDOJYM')"><img src="https://img.youtube.com/vi/C7vmouDOJYM/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which hash algorithm is considered cryptographically broken?</p>
   <div class="q-opt" data-correct="false">A. SHA-3</div>
   <div class="q-opt" data-correct="false">B. SHA-256</div>
@@ -2142,7 +2204,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('crypto','C7vmouDOJYM')"><img src="https://img.youtube.com/vi/C7vmouDOJYM/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What protocol replaced SSL for encrypted web communications?</p>
   <div class="q-opt" data-correct="false">A. SSH</div>
   <div class="q-opt" data-correct="true">B. TLS</div>
@@ -2158,7 +2220,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('crypto','C7vmouDOJYM')"><img src="https://img.youtube.com/vi/C7vmouDOJYM/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What attack uses precomputed hash tables to crack passwords?</p>
   <div class="q-opt" data-correct="false">A. Brute force</div>
   <div class="q-opt" data-correct="false">B. Padding oracle</div>
@@ -2168,7 +2230,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which is a cryptographic hash function?</p>
   <div class="q-opt" data-correct="false">A. AES</div>
   <div class="q-opt" data-correct="true">B. SHA-256</div>
@@ -2177,7 +2239,7 @@
   <div class="q-explain">SHA-256 produces a fixed-size one-way digest; AES/RSA are ciphers.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>RSA is best described as:</p>
   <div class="q-opt" data-correct="false">A. A hash</div>
   <div class="q-opt" data-correct="true">B. An asymmetric cipher</div>
@@ -2186,7 +2248,7 @@
   <div class="q-explain">RSA uses a public/private key pair — asymmetric cryptography.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>AES-256 is a:</p>
   <div class="q-opt" data-correct="true">A. Symmetric block cipher</div>
   <div class="q-opt" data-correct="false">B. Hash</div>
@@ -2195,7 +2257,7 @@
   <div class="q-explain">AES uses the same key for encryption and decryption.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>HTTPS traffic is protected by:</p>
   <div class="q-opt" data-correct="true">A. SSL certificates via TLS</div>
   <div class="q-opt" data-correct="false">B. Hashing only</div>
@@ -2230,7 +2292,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('cloud','XsRBDJ5hcdg')"><img src="https://img.youtube.com/vi/XsRBDJ5hcdg/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the shared responsibility model?</p>
   <div class="q-opt" data-correct="false">A. Users handle all security</div>
   <div class="q-opt" data-correct="false">B. Security is shared equally</div>
@@ -2246,7 +2308,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('cloud','XsRBDJ5hcdg')"><img src="https://img.youtube.com/vi/XsRBDJ5hcdg/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool scans container images for vulnerabilities?</p>
   <div class="q-opt" data-correct="false">A. Wireshark</div>
   <div class="q-opt" data-correct="false">B. Nmap</div>
@@ -2262,7 +2324,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('cloud','XsRBDJ5hcdg')"><img src="https://img.youtube.com/vi/XsRBDJ5hcdg/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is a common serverless attack vector?</p>
   <div class="q-opt" data-correct="false">A. VLAN hopping</div>
   <div class="q-opt" data-correct="false">B. Buffer overflow</div>
@@ -2278,7 +2340,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('cloud','XsRBDJ5hcdg')"><img src="https://img.youtube.com/vi/XsRBDJ5hcdg/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What AWS metadata service version is vulnerable to SSRF-based credential theft?</p>
   <div class="q-opt" data-correct="false">A. Both</div>
   <div class="q-opt" data-correct="false">B. Neither</div>
@@ -2288,7 +2350,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>IAM in cloud computing manages:</p>
   <div class="q-opt" data-correct="false">A. Container images</div>
   <div class="q-opt" data-correct="true">B. Identities, roles, and permissions</div>
@@ -2297,7 +2359,7 @@
   <div class="q-explain">IAM controls who can access which cloud resources and how.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>An open (public) S3 bucket can lead to:</p>
   <div class="q-opt" data-correct="false">A. Faster uploads</div>
   <div class="q-opt" data-correct="true">B. Exposure of sensitive data</div>
@@ -2306,7 +2368,7 @@
   <div class="q-explain">Misconfigured permissions expose stored objects to anyone.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Containers differ from VMs because they:</p>
   <div class="q-opt" data-correct="false">A. Have their own kernel</div>
   <div class="q-opt" data-correct="true">B. Share the host kernel</div>
@@ -2315,7 +2377,7 @@
   <div class="q-explain">Containers isolate processes but share the host OS kernel.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Serverless functions:</p>
   <div class="q-opt" data-correct="false">A. Always run on dedicated VMs</div>
   <div class="q-opt" data-correct="true">B. Auto-scale without managing servers</div>
@@ -2350,7 +2412,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('mobile','qA0YcYMRWyI')"><img src="https://img.youtube.com/vi/qA0YcYMRWyI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool decompiles Android APKs to Java source code?</p>
   <div class="q-opt" data-correct="true">A. jadx</div>
   <div class="q-opt" data-correct="false">B. Drozer</div>
@@ -2366,7 +2428,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('mobile','qA0YcYMRWyI')"><img src="https://img.youtube.com/vi/qA0YcYMRWyI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What component handles cryptographic operations on iOS devices?</p>
   <div class="q-opt" data-correct="true">A. Secure Enclave</div>
   <div class="q-opt" data-correct="false">B. SELinux</div>
@@ -2382,7 +2444,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('mobile','qA0YcYMRWyI')"><img src="https://img.youtube.com/vi/qA0YcYMRWyI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the primary tool for runtime mobile application instrumentation?</p>
   <div class="q-opt" data-correct="false">A. Nmap</div>
   <div class="q-opt" data-correct="false">B. SQLMap</div>
@@ -2398,7 +2460,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('mobile','qA0YcYMRWyI')"><img src="https://img.youtube.com/vi/qA0YcYMRWyI/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What does MDM stand for?</p>
   <div class="q-opt" data-correct="false">A. Malware Detection Module</div>
   <div class="q-opt" data-correct="false">B. Mobile Data Monitoring</div>
@@ -2408,7 +2470,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Modern Android apps are sandboxed using:</p>
   <div class="q-opt" data-correct="true">A. Per-app Linux user IDs</div>
   <div class="q-opt" data-correct="false">B. IP addresses</div>
@@ -2417,7 +2479,7 @@
   <div class="q-explain">Each app runs as a distinct Linux user, limiting access to others.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which is a common mobile app security flaw?</p>
   <div class="q-opt" data-correct="false">A. Large icon files</div>
   <div class="q-opt" data-correct="true">B. Storing secrets in plaintext</div>
@@ -2426,7 +2488,7 @@
   <div class="q-explain">Insecure local storage leaks tokens and data to other apps/root users.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Rooting an Android device grants:</p>
   <div class="q-opt" data-correct="false">A. App Store access</div>
   <div class="q-opt" data-correct="true">B. Full filesystem and kernel control</div>
@@ -2435,7 +2497,7 @@
   <div class="q-explain">Root = unrestricted access, useful for analysis but risky.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>iOS apps are typically distributed through:</p>
   <div class="q-opt" data-correct="false">A. Play Store</div>
   <div class="q-opt" data-correct="true">B. The App Store</div>
@@ -2470,7 +2532,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('redteam','fNzpcB7ODxQ')"><img src="https://img.youtube.com/vi/fNzpcB7ODxQ/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What framework maps adversary tactics and techniques for red team planning?</p>
   <div class="q-opt" data-correct="false">A. ISO 27001</div>
   <div class="q-opt" data-correct="false">B. NIST CSF</div>
@@ -2486,7 +2548,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('redteam','fNzpcB7ODxQ')"><img src="https://img.youtube.com/vi/fNzpcB7ODxQ/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What C2 technique mimics legitimate web traffic?</p>
   <div class="q-opt" data-correct="false">A. DNS tunneling</div>
   <div class="q-opt" data-correct="false">B. SMB beacons</div>
@@ -2502,7 +2564,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('redteam','fNzpcB7ODxQ')"><img src="https://img.youtube.com/vi/fNzpcB7ODxQ/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What AD attack forges a TGT using the domain hash?</p>
   <div class="q-opt" data-correct="false">A. Kerberoasting</div>
   <div class="q-opt" data-correct="false">B. DCSync</div>
@@ -2518,7 +2580,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('redteam','fNzpcB7ODxQ')"><img src="https://img.youtube.com/vi/fNzpcB7ODxQ/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What type of social engineering uses phone calls?</p>
   <div class="q-opt" data-correct="false">A. Smishing</div>
   <div class="q-opt" data-correct="false">B. Pretexting</div>
@@ -2528,7 +2590,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>MITRE ATT&CK organizes adversary behavior into:</p>
   <div class="q-opt" data-correct="false">A. CVSS scores</div>
   <div class="q-opt" data-correct="true">B. Tactics and techniques</div>
@@ -2537,7 +2599,7 @@
   <div class="q-explain">ATT&CK maps techniques to tactics like Initial Access and Lateral Movement.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>TTP stands for:</p>
   <div class="q-opt" data-correct="true">A. Tactics, Techniques, and Procedures</div>
   <div class="q-opt" data-correct="false">B. Trust, Testing, and Patching</div>
@@ -2546,7 +2608,7 @@
   <div class="q-explain">TTPs describe how a threat actor operates.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Adversary emulation is based on:</p>
   <div class="q-opt" data-correct="false">A. Random tools</div>
   <div class="q-opt" data-correct="true">B. Real, documented threat actors</div>
@@ -2555,7 +2617,7 @@
   <div class="q-explain">Emulation mimics specific APT groups to test defenses realistically.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Poor OPSEC during an engagement can:</p>
   <div class="q-opt" data-correct="false">A. Speed up reporting</div>
   <div class="q-opt" data-correct="true">B. Expose the attacker's activity to defenders</div>
@@ -2590,7 +2652,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('blueteam','56NDgBOSpUg')"><img src="https://img.youtube.com/vi/56NDgBOSpUg/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What does SIEM stand for?</p>
   <div class="q-opt" data-correct="false">A. Server Incident Emergency Manager</div>
   <div class="q-opt" data-correct="false">B. Secure Internet Encryption Module</div>
@@ -2606,7 +2668,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('blueteam','56NDgBOSpUg')"><img src="https://img.youtube.com/vi/56NDgBOSpUg/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What rule format is used for generic SIEM detection rules?</p>
   <div class="q-opt" data-correct="true">A. Sigma</div>
   <div class="q-opt" data-correct="false">B. IDS</div>
@@ -2622,7 +2684,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('blueteam','56NDgBOSpUg')"><img src="https://img.youtube.com/vi/56NDgBOSpUg/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the first step in incident containment?</p>
   <div class="q-opt" data-correct="true">A. Isolate affected systems</div>
   <div class="q-opt" data-correct="false">B. Eradicate malware</div>
@@ -2638,7 +2700,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('blueteam','56NDgBOSpUg')"><img src="https://img.youtube.com/vi/56NDgBOSpUg/mqdefault.jpg" alt="John Hammond" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">John Hammond</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What metric measures average time to fix vulnerabilities?</p>
   <div class="q-opt" data-correct="true">A. MTTR</div>
   <div class="q-opt" data-correct="false">B. CVSS</div>
@@ -2648,7 +2710,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>A SIEM provides:</p>
   <div class="q-opt" data-correct="false">A. Firewall rules</div>
   <div class="q-opt" data-correct="true">B. Centralized log collection and alerting</div>
@@ -2657,7 +2719,7 @@
   <div class="q-explain">SIEMs aggregate logs and raise alerts from correlated events.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>The first phase of incident response is:</p>
   <div class="q-opt" data-correct="false">A. Recovery</div>
   <div class="q-opt" data-correct="true">B. Preparation</div>
@@ -2666,7 +2728,7 @@
   <div class="q-explain">IR starts with preparation so teams can respond when incidents occur.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Threat hunting is best described as:</p>
   <div class="q-opt" data-correct="false">A. Reactive ticket handling</div>
   <div class="q-opt" data-correct="true">B. Proactively searching for hidden threats</div>
@@ -2675,7 +2737,7 @@
   <div class="q-explain">Hunters form hypotheses and dig for signs of compromise beyond alerts.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which is a classic indicator of compromise?</p>
   <div class="q-opt" data-correct="false">A. CPU temperature</div>
   <div class="q-opt" data-correct="true">B. Unexpected outbound connections</div>
@@ -2710,7 +2772,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('homelab','v3iUx2SNspY')"><img src="https://img.youtube.com/vi/v3iUx2SNspY/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What minimum RAM is recommended for a cybersecurity home lab?</p>
   <div class="q-opt" data-correct="false">A. 64GB</div>
   <div class="q-opt" data-correct="true">B. 16GB</div>
@@ -2726,7 +2788,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('homelab','v3iUx2SNspY')"><img src="https://img.youtube.com/vi/v3iUx2SNspY/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which platform provides intentionally vulnerable web applications for practice?</p>
   <div class="q-opt" data-correct="false">A. Wireshark</div>
   <div class="q-opt" data-correct="false">B. Nmap</div>
@@ -2742,7 +2804,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('homelab','v3iUx2SNspY')"><img src="https://img.youtube.com/vi/v3iUx2SNspY/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool automates AD lab creation?</p>
   <div class="q-opt" data-correct="false">A. Ansible</div>
   <div class="q-opt" data-correct="false">B. Docker</div>
@@ -2758,7 +2820,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('homelab','v3iUx2SNspY')"><img src="https://img.youtube.com/vi/v3iUx2SNspY/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What tool provides infrastructure-as-code for VM provisioning?</p>
   <div class="q-opt" data-correct="false">A. Hyper-V</div>
   <div class="q-opt" data-correct="false">B. VirtualBox</div>
@@ -2768,7 +2830,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which free hypervisor is popular for home security labs?</p>
   <div class="q-opt" data-correct="false">A. VMware ESXi (free tier)</div>
   <div class="q-opt" data-correct="true">B. VirtualBox</div>
@@ -2777,7 +2839,7 @@
   <div class="q-explain">VirtualBox runs Kali/Parrot VMs on any OS for free.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>VM snapshots let you:</p>
   <div class="q-opt" data-correct="false">A. Speed up the internet</div>
   <div class="q-opt" data-correct="true">B. Revert to a clean prior state</div>
@@ -2786,7 +2848,7 @@
   <div class="q-explain">Snapshots restore a VM after destructive experiments.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>An isolated lab network should:</p>
   <div class="q-opt" data-correct="false">A. Route to the production LAN</div>
   <div class="q-opt" data-correct="true">B. Never route to your production network</div>
@@ -2795,7 +2857,7 @@
   <div class="q-explain">Keep lab traffic off production to avoid accidents.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which platform manages multiple VMs with a web UI?</p>
   <div class="q-opt" data-correct="true">A. Proxmox VE</div>
   <div class="q-opt" data-correct="false">B. VirtualBox GUI</div>
@@ -2830,7 +2892,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('career','gXKNHYTgFnA')"><img src="https://img.youtube.com/vi/gXKNHYTgFnA/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the typical career progression for a SOC Analyst?</p>
   <div class="q-opt" data-correct="false">A. SOC Analyst → Network Engineer</div>
   <div class="q-opt" data-correct="true">B. SOC Analyst → Threat Hunter → Detection Engineer</div>
@@ -2846,7 +2908,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('career','gXKNHYTgFnA')"><img src="https://img.youtube.com/vi/gXKNHYTgFnA/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which certification is considered the gold standard for penetration testing?</p>
   <div class="q-opt" data-correct="false">A. CEH</div>
   <div class="q-opt" data-correct="true">B. OSCP</div>
@@ -2862,7 +2924,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('career','gXKNHYTgFnA')"><img src="https://img.youtube.com/vi/gXKNHYTgFnA/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the best way to demonstrate practical security skills?</p>
   <div class="q-opt" data-correct="false">A. List only certifications</div>
   <div class="q-opt" data-correct="false">B. Only apply to jobs</div>
@@ -2878,7 +2940,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('career','gXKNHYTgFnA')"><img src="https://img.youtube.com/vi/gXKNHYTgFnA/mqdefault.jpg" alt="Professor Messer" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">Professor Messer</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What interview method structures responses with Situation, Task, Action, Result?</p>
   <div class="q-opt" data-correct="false">A. OWASP method</div>
   <div class="q-opt" data-correct="false">B. PEACE method</div>
@@ -2888,7 +2950,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which is the standard entry-level security certification?</p>
   <div class="q-opt" data-correct="false">A. OSCP</div>
   <div class="q-opt" data-correct="true">B. CompTIA Security+</div>
@@ -2897,7 +2959,7 @@
   <div class="q-explain">Security+ (Sec+) is the classic entry cert covering core security.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>A practical portfolio (CTF write-ups, labs) shows:</p>
   <div class="q-opt" data-correct="false">A. Your typing speed</div>
   <div class="q-opt" data-correct="true">B. Hands-on skill beyond certifications</div>
@@ -2906,7 +2968,7 @@
   <div class="q-explain">Employers value demonstrated, verifiable practical experience.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Which certification is known as advanced offensive/pen-testing?</p>
   <div class="q-opt" data-correct="false">A. CompTIA A+</div>
   <div class="q-opt" data-correct="true">B. OSCP</div>
@@ -2915,7 +2977,7 @@
   <div class="q-explain">OSCP requires a 24-hour hands-on lab and report — deeply practical.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Bug bounty programs help beginners by:</p>
   <div class="q-opt" data-correct="false">A. Guaranteeing payment</div>
   <div class="q-opt" data-correct="true">B. Providing real-world targets and feedback</div>
@@ -2950,7 +3012,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('legal','Y373bTp1j3w')"><img src="https://img.youtube.com/vi/Y373bTp1j3w/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What US law criminalizes unauthorized access to computer systems?</p>
   <div class="q-opt" data-correct="true">A. CFAA</div>
   <div class="q-opt" data-correct="false">B. SOX</div>
@@ -2966,7 +3028,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('legal','Y373bTp1j3w')"><img src="https://img.youtube.com/vi/Y373bTp1j3w/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the minimum requirement before conducting any penetration test?</p>
   <div class="q-opt" data-correct="true">A. Written authorization from the system owner</div>
   <div class="q-opt" data-correct="false">B. A certification</div>
@@ -2982,7 +3044,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('legal','Y373bTp1j3w')"><img src="https://img.youtube.com/vi/Y373bTp1j3w/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Under GDPR, within what timeframe must a data breach be reported?</p>
   <div class="q-opt" data-correct="false">A. 30 days</div>
   <div class="q-opt" data-correct="true">B. 72 hours</div>
@@ -2998,7 +3060,7 @@
 <div class="vid-embed"><div class="vid-thumb" onclick="window._openVidPanel && window._openVidPanel('legal','Y373bTp1j3w')"><img src="https://img.youtube.com/vi/Y373bTp1j3w/mqdefault.jpg" alt="The Cyber Mentor" loading="lazy"><div class="play-overlay"><div class="play-btn-icon">&#9654;</div></div><div class="ch-label">The Cyber Mentor</div></div></div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>What is the first principle of the (ISC)² Code of Ethics?</p>
   <div class="q-opt" data-correct="false">A. Provide diligent service</div>
   <div class="q-opt" data-correct="true">B. Protect society</div>
@@ -3008,7 +3070,7 @@
 </div>
 
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>The US CFAA criminalizes:</p>
   <div class="q-opt" data-correct="false">A. Writing exploits</div>
   <div class="q-opt" data-correct="true">B. Unauthorized access to computer systems</div>
@@ -3017,7 +3079,7 @@
   <div class="q-explain">The Computer Fraud and Abuse Act punishes unauthorized access.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>GDPR primarily protects:</p>
   <div class="q-opt" data-correct="false">A. Corporate trade secrets</div>
   <div class="q-opt" data-correct="true">B. Personal data of EU individuals</div>
@@ -3026,7 +3088,7 @@
   <div class="q-explain">GDPR gives EU residents rights over their personal data and mandates breach reporting.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Responsible disclosure requires the researcher to:</p>
   <div class="q-opt" data-correct="false">A. Publish immediately</div>
   <div class="q-opt" data-correct="true">B. Notify the vendor and allow time to fix</div>
@@ -3035,7 +3097,7 @@
   <div class="q-explain">Coordinated disclosure gives the vendor a window before public release.</div>
 </div>
 <div class="quiz">
-  <h4>&#128221; Quick Quiz</h4>
+  <h4>Quick Quiz</h4>
   <p>Testing a system you own without anyone's permission is:</p>
   <div class="q-opt" data-correct="false">A. Always illegal</div>
   <div class="q-opt" data-correct="true">B. Legal because you own it</div>
@@ -3147,24 +3209,24 @@
     </div>
 
     <div class="daily-strip" id="dailyStrip">
-      <span class="ds-ico">&#127919;</span>
+      <span class="ds-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></span>
       <div class="ds-mid"><div class="ds-title">Daily Challenge</div><div class="ds-sub" id="dailyStripSub">Loading...</div></div>
       <button class="ds-btn" id="dailyStripBtn">Start</button>
     </div>
 
     <div class="daily-strip" id="reminderStrip" style="display:none">
-      <span class="ds-ico">&#128276;</span>
+      <span class="ds-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg></span>
       <div class="ds-mid"><div class="ds-title">Daily Reminder</div><div class="ds-sub" id="reminderSub">Get a notification to keep your streak alive.</div></div>
       <button class="ds-btn" id="reminderBtn">Enable</button>
     </div>
 
     <div class="prog-stats">
-      <div class="prog-stat"><div class="ps-ico">&#9889;</div><div class="ps-num" id="progExNum">0/25</div><div class="ps-lbl">Exercises</div></div>
-      <div class="prog-stat"><div class="ps-ico">&#127918;</div><div class="ps-num" id="progCtfNum">0/8</div><div class="ps-lbl">CTF Flags</div></div>
-      <div class="prog-stat"><div class="ps-ico">&#128737;</div><div class="ps-num" id="progLabNum">0/6</div><div class="ps-lbl">Labs</div></div>
-      <div class="prog-stat"><div class="ps-ico">&#127919;</div><div class="ps-num" id="progQuizNum">0</div><div class="ps-lbl">Quizzes</div></div>
-      <div class="prog-stat"><div class="ps-ico">&#127993;</div><div class="ps-num" id="progAccNum">0%</div><div class="ps-lbl">Accuracy</div></div>
-      <div class="prog-stat"><div class="ps-ico">&#128293;</div><div class="ps-num" id="progStreakNum">0</div><div class="ps-lbl">Streak</div></div>
+      <div class="prog-stat"><div class="ps-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></div><div class="ps-num" id="progExNum">0/25</div><div class="ps-lbl">Exercises</div></div>
+      <div class="prog-stat"><div class="ps-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-terminal"/></svg></div><div class="ps-num" id="progCtfNum">0/8</div><div class="ps-lbl">CTF Flags</div></div>
+      <div class="prog-stat"><div class="ps-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flask"/></svg></div><div class="ps-num" id="progLabNum">0/6</div><div class="ps-lbl">Labs</div></div>
+      <div class="prog-stat"><div class="ps-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></div><div class="ps-num" id="progQuizNum">0</div><div class="ps-lbl">Quizzes</div></div>
+      <div class="prog-stat"><div class="ps-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></div><div class="ps-num" id="progAccNum">0%</div><div class="ps-lbl">Accuracy</div></div>
+      <div class="prog-stat"><div class="ps-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flame"/></svg></div><div class="ps-num" id="progStreakNum">0</div><div class="ps-lbl">Streak</div></div>
     </div>
 
     <div class="prog-sec">
